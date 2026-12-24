@@ -32,12 +32,19 @@ const Macropad3D = dynamic(() => import('@/components/Macropad3D'), {
 
 let hasHydratedInitialLoad = false;
 
+// The intro curtain is in the server HTML, so it is on screen before any script runs. It may hold
+// the page for this long after navigation starts; past that the intro is skipped. A CSS
+// animation (hero-curtain-failsafe) clears it shortly after if scripts never arrive.
+const INTRO_BUDGET_MS = 3000;
+
 export default function Hero() {
   const [copied, setCopied] = useState<boolean>(false);
   const [loaderStage, setLoaderStage] = useState<LoaderStage>(() =>
     hasHydratedInitialLoad && hasMacropadAssembled() ? 'ready' : 'initializing'
   );
   const [stageOffset, setStageOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  // The skip button only makes sense once this component can respond to it.
+  const [canSkip, setCanSkip] = useState<boolean>(false);
 
   // Untransformed layout anchor in the right Hero column
   const slotRef = useRef<HTMLDivElement>(null);
@@ -77,12 +84,14 @@ export default function Hero() {
 
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      hasMacropadAssembled()
+      hasMacropadAssembled() ||
+      performance.now() > INTRO_BUDGET_MS
     ) {
       markMacropadAssembled();
       setLoaderStage('ready');
       return;
     }
+    setCanSkip(true);
 
     initialHashRef.current = window.location.hash;
 
@@ -101,10 +110,10 @@ export default function Hero() {
     measureSlotOffset();
     window.addEventListener('resize', measureSlotOffset);
 
-    // Phase 1 watchdog: 3500ms limit for dynamic Three.js chunk download & Frame 1 init
+    // Phase 1 watchdog: whatever is left of the intro budget for the Three.js chunk and first frame
     watchdogRef.current = window.setTimeout(() => {
       setLoaderStage('ready');
-    }, 3500);
+    }, Math.max(400, INTRO_BUDGET_MS - performance.now()));
 
     return () => {
       window.removeEventListener('resize', measureSlotOffset);
@@ -187,6 +196,15 @@ export default function Hero() {
     }, 2500);
   }, [measureSlotOffset, handleAssemblyComplete]);
 
+  const skipIntro = () => {
+    if (watchdogRef.current) window.clearTimeout(watchdogRef.current);
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    watchdogRef.current = null;
+    settleTimerRef.current = null;
+    markMacropadAssembled();
+    setLoaderStage('ready');
+  };
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard?.writeText(email);
@@ -205,12 +223,20 @@ export default function Hero() {
           role="status"
           aria-live="polite"
           aria-label="Loading SENDO-06 3D Mechanical Macropad"
+          data-hero-curtain
           className={`fixed inset-0 z-[60] bg-apple-bg flex flex-col items-center justify-center transition-opacity duration-500 ease-out ${
             loaderStage === 'settling'
               ? 'opacity-0 pointer-events-none'
               : 'opacity-100 pointer-events-auto'
-          }`}
+          } ${loaderStage === 'initializing' ? 'hero-curtain-failsafe' : ''}`}
         >
+          <noscript>
+            <style
+              dangerouslySetInnerHTML={{
+                __html: '[data-hero-curtain]{display:none!important}[data-hero-stage]{opacity:1!important}',
+              }}
+            />
+          </noscript>
           {/* Subtle Center-Stage Blueprint Alignment Frame while WebGL chunk initializes */}
           <div
             aria-hidden="true"
@@ -218,11 +244,12 @@ export default function Hero() {
               loaderStage === 'initializing' ? 'opacity-70' : 'opacity-0'
             }`}
           >
-            <div className="grid grid-cols-3 gap-2 w-[210px] sm:w-[260px] opacity-40">
-              {['01', '02', '03', '04', '05', '06'].map((num) => (
+            <div className="grid grid-cols-3 gap-2 w-[210px] sm:w-[260px]">
+              {['01', '02', '03', '04', '05', '06'].map((num, i) => (
                 <div
                   key={num}
-                  className="h-10 rounded-lg border border-[var(--separator-opaque)] flex items-center justify-center font-mono text-[10px] text-apple-secondary"
+                  style={{ animationDelay: `${i * 110}ms` }}
+                  className="hero-loader-key h-10 rounded-lg border border-[var(--separator-opaque)] flex items-center justify-center font-mono text-[10px] text-apple-secondary"
                 >
                   {num}
                 </div>
@@ -246,11 +273,21 @@ export default function Hero() {
 
             <div className="w-44 h-[2px] rounded-full bg-[var(--separator-opaque)] overflow-hidden">
               <div
-                className={`h-full bg-[var(--shuiro)] transition-all duration-700 ease-out ${
-                  loaderStage === 'initializing' ? 'w-1/3' : 'w-full'
+                className={`h-full bg-[var(--shuiro)] ${
+                  loaderStage === 'initializing' ? 'w-1/3 hero-loader-sweep' : 'w-full origin-left hero-loader-fill'
                 }`}
               />
             </div>
+
+            {canSkip && (
+              <button
+                type="button"
+                onClick={skipIntro}
+                className="min-h-[44px] px-3 rounded-full text-[13px] font-medium text-apple-secondary hover:text-apple-label hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+              >
+                Skip intro
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -404,6 +441,7 @@ export default function Hero() {
         >
           <div
             ref={stageRef}
+            data-hero-stage
             style={
               loaderStage === 'initializing' || loaderStage === 'assembling'
                 ? {
