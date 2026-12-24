@@ -84,7 +84,7 @@ export default function ZestNav() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 apple-glass transition-colors duration-200">
-      <div className="h-14 max-w-5xl mx-auto px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="h-14 max-w-6xl mx-auto px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Back to Portfolio + Zest Brand */}
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <Link
@@ -133,7 +133,7 @@ export default function ZestNav() {
         {/* Center: Desktop Nav Anchors */}
         <nav
           aria-label="Zest In-page Navigation"
-          className="hidden md:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
+          className="hidden xl:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -207,7 +207,7 @@ export default function ZestNav() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden w-11 h-11 rounded-full flex items-center justify-center text-apple-secondary hover:text-apple-label hover:bg-black/[0.05] dark:hover:bg-white/[0.1] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-colors apple-btn-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center text-apple-secondary hover:text-apple-label hover:bg-black/[0.05] dark:hover:bg-white/[0.1] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-colors apple-btn-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
           >
             {mobileMenuOpen ? (
               <svg aria-hidden="true" className="w-5 h-5 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -224,7 +224,7 @@ export default function ZestNav() {
 
       {/* Mobile Slide-down Navigation Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden apple-glass border-b border-[var(--separator)] px-6 py-4 animate-in fade-in duration-150">
+        <div className="xl:hidden apple-glass border-b border-[var(--separator)] px-6 py-4 animate-in fade-in duration-150">
           <nav className="flex flex-col gap-1" aria-label="Zest Mobile Navigation">
             {/* Return to Portfolio Pill */}
             <Link
