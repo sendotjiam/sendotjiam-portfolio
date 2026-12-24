@@ -14,21 +14,25 @@ const loop = () => {
   raf = requestAnimationFrame(loop);
 };
 
+export const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+
 /**
- * Calls render(p) for a tall section whose child is position: sticky, only while it is on
- * screen and only when progress moved. p is 0 when the section top meets the viewport top
- * and 1 when the pinned child is about to unpin. Returns an unsubscribe function.
+ * Calls render(p, enter) for a tall section whose child is position: sticky, only while it is
+ * on screen and only when something moved. p is 0 when the section top meets the viewport top
+ * and 1 when the pinned child is about to unpin. enter runs 0..1 while the section scrolls up
+ * into view, before it pins. Returns an unsubscribe function.
  */
-export function drive(section: HTMLElement, render: (p: number) => void): () => void {
+export function drive(section: HTMLElement, render: (p: number, enter: number) => void): () => void {
   let last = -1;
   const frame = () => {
     const rect = section.getBoundingClientRect();
     const vh = window.innerHeight;
     if (rect.bottom < 0 || rect.top > vh) return;
     const p = clamp(-rect.top / Math.max(1, rect.height - vh));
-    if (Math.abs(p - last) < 0.00005) return;
-    last = p;
-    render(p);
+    const enter = clamp(1 - rect.top / vh);
+    if (Math.abs(p + enter - last) < 0.00005) return;
+    last = p + enter;
+    render(p, enter);
   };
   subscribers.add(frame);
   if (subscribers.size === 1) raf = requestAnimationFrame(loop);

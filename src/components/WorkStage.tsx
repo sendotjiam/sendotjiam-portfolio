@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { projects } from '@/data/projects';
 import { experiences } from '@/data/experiences';
-import { clamp, drive, range, smoothstep } from '@/utils/scrollStage';
+import { clamp, drive, easeOutCubic, range, smoothstep } from '@/utils/scrollStage';
 
 // Shipped company apps that have an App Store screenshot, paired with the role that built them.
 const WORK = projects
@@ -17,12 +17,19 @@ const WORK = projects
 // 0.38–0.62  hold on app 2
 // 0.62–0.78  travel to app 3
 // 0.78–1.00  hold on app 3
+// Before the stage pins, the panel scales up from PANEL_REST as the section scrolls into view.
+// Each progress bar fills across its own third of the scroll, and each screenshot drifts a
+// little inside its frame as it passes. Reduced motion keeps the strip and bars, drops the rest.
 const TRAVELS: [number, number][] = [
   [0.22, 0.38],
   [0.62, 0.78],
 ];
 // Progress at the middle of each hold, used to scroll a keyboard-focused app into place.
 const HOLD_CENTERS = [0.11, 0.5, 0.89];
+const PANEL_REST = 0.94;
+// Screenshots sit slightly oversized so the drift never shows an edge.
+const SHOT_SCALE = 1.08;
+const SHOT_DRIFT = 4; // percent of the frame height per app of travel
 
 /** Strip position in app units: 0 on the first app, 1 on the second, 2 on the third. */
 const stripPosition = (p: number) =>
@@ -39,6 +46,8 @@ const NOSCRIPT_CSS = `
 export default function WorkStage() {
   const sectionRef = useRef<HTMLElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const shotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const copyRefs = useRef<(HTMLDivElement | null)[]>([]);
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -47,8 +56,18 @@ export default function WorkStage() {
     const section = sectionRef.current;
     if (!section) return;
     let current = 0;
-    return drive(section, (p) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return drive(section, (p, enter) => {
       const pos = stripPosition(p);
+      if (!reduced) {
+        if (panelRef.current) {
+          const scale = PANEL_REST + (1 - PANEL_REST) * easeOutCubic(enter);
+          panelRef.current.style.transform = `scale(${scale})`;
+        }
+        shotRefs.current.forEach((el, i) => {
+          if (el) el.style.transform = `translate3d(0, ${clamp(pos - i, -1, 1) * SHOT_DRIFT}%, 0) scale(${SHOT_SCALE})`;
+        });
+      }
       if (stripRef.current) {
         stripRef.current.style.transform = `translate3d(0, ${(-pos * 100) / WORK.length}%, 0)`;
       }
@@ -58,7 +77,7 @@ export default function WorkStage() {
         el.style.transform = `translate3d(0, ${(i - pos) * 24}px, 0)`;
       });
       barRefs.current.forEach((el, i) => {
-        if (el) el.style.opacity = String(1 - clamp(Math.abs(pos - i)) * 0.8);
+        if (el) el.style.transform = `scaleX(${range(p, i / WORK.length, (i + 1) / WORK.length)})`;
       });
       const index = Math.round(pos);
       if (index !== current) {
@@ -160,12 +179,16 @@ export default function WorkStage() {
               {WORK.map((app, i) => (
                 <span
                   key={app.id}
-                  ref={(el) => {
-                    barRefs.current[i] = el;
-                  }}
-                  className="block h-[3px] w-8 rounded-full bg-apple-label"
-                  style={{ opacity: i === 0 ? 1 : 0.2 }}
-                />
+                  className="block h-[3px] w-8 overflow-hidden rounded-full bg-[var(--separator-opaque)]"
+                >
+                  <span
+                    ref={(el) => {
+                      barRefs.current[i] = el;
+                    }}
+                    className="block h-full w-full origin-left rounded-full bg-apple-label will-change-transform"
+                    style={{ transform: 'scaleX(0)' }}
+                  />
+                </span>
               ))}
             </div>
             <span className="text-[13px] tabular-nums text-apple-secondary">
@@ -176,21 +199,31 @@ export default function WorkStage() {
 
         {/* Screenshot panel: a vertical strip the scroll moves through */}
         <figure data-work-panel className="shrink-0 flex flex-col items-center lg:items-end gap-2">
-          <div className="relative h-[44svh] lg:h-[min(72svh,640px)] aspect-[9/16] overflow-hidden rounded-[28px] border border-[var(--separator)] bg-apple-grouped shadow-apple-lg">
+          <div
+            ref={panelRef}
+            className="relative h-[44svh] lg:h-[min(72svh,640px)] aspect-[9/16] overflow-hidden rounded-[28px] border border-[var(--separator)] bg-apple-grouped shadow-apple-lg will-change-transform"
+          >
             <div
               ref={stripRef}
               className="absolute inset-x-0 top-0 flex flex-col will-change-transform"
               style={{ height: `${WORK.length * 100}%` }}
             >
-              {WORK.map((app) => (
-                <div key={app.id} className="relative min-h-0 flex-1">
-                  <Image
-                    src={app.screenshot as string}
-                    alt={`${app.title}: App Store screenshot`}
-                    fill
-                    sizes="(min-width: 1024px) 360px, 250px"
-                    className="object-cover"
-                  />
+              {WORK.map((app, i) => (
+                <div key={app.id} className="relative min-h-0 flex-1 overflow-hidden">
+                  <div
+                    ref={(el) => {
+                      shotRefs.current[i] = el;
+                    }}
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    <Image
+                      src={app.screenshot as string}
+                      alt={`${app.title}: App Store screenshot`}
+                      fill
+                      sizes="(min-width: 1024px) 360px, 250px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
