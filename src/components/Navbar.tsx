@@ -46,8 +46,11 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
-    const isDarkMode = document.documentElement.classList.contains('dark');
-    setIsDark(isDarkMode);
+    // The macropad has its own theme button, so follow the <html> class instead of local state.
+    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
+    syncTheme();
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
@@ -81,11 +84,12 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleGlobalKeyDown);
+      themeObserver.disconnect();
     };
   }, []);
 
   const toggleTheme = () => {
-    const nextDark = !isDark;
+    const nextDark = !document.documentElement.classList.contains('dark');
     setIsDark(nextDark);
     if (nextDark) {
       document.documentElement.classList.add('dark');
