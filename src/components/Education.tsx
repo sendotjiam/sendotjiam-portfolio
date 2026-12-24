@@ -60,7 +60,7 @@ export default function Education() {
                     {item.date}
                   </span>
                   {item.gpa && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)]">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.04] dark:bg-white/[0.08] text-apple-secondary border border-[var(--separator)]">
                       GPA {item.gpa} (Honors)
                     </span>
                   )}
@@ -70,7 +70,7 @@ export default function Education() {
                 <ul className="flex flex-col gap-2 pl-1">
                   {item.desc.map((bullet, bulletIdx) => (
                     <li key={bulletIdx} className="flex items-start gap-2.5 text-[14px] text-apple-secondary leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal)] shrink-0 mt-2"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--label-tertiary)] shrink-0 mt-2"></span>
                       <span className="text-apple-label/90">{bullet}</span>
                     </li>
                   ))}

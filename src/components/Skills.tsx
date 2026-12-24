@@ -26,7 +26,7 @@ export default function Skills() {
         {/* Matrix Header Bar */}
         <div className="px-5 py-3 bg-black/[0.02] dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-apple-secondary">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[var(--teal)]" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-[var(--label-tertiary)]" aria-hidden="true" />
             <span className="font-semibold text-apple-label">SUBSYSTEM_INSPECTOR</span>
             <span className="text-apple-tertiary">/</span>
             <span>5 SPECIALIZED DOMAINS</span>
@@ -46,7 +46,7 @@ export default function Skills() {
               <div
                 key={domain.id}
                 className={`p-5 sm:p-6 transition-colors duration-150 ${
-                  isHighlighted ? 'bg-[var(--teal-soft)]/20' : 'hover:bg-black/[0.015] dark:hover:bg-white/[0.015]'
+                  isHighlighted ? 'bg-black/[0.03] dark:bg-white/[0.05]' : 'hover:bg-black/[0.015] dark:hover:bg-white/[0.015]'
                 }`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -73,7 +73,7 @@ export default function Skills() {
                     {/* Production Focus Line */}
                     <div className="mt-1 flex items-center gap-2 text-[12px] text-apple-secondary">
                       <span className="font-semibold text-apple-label">Focus:</span>
-                      <span className="font-mono text-[11.5px] text-[var(--teal)]">
+                      <span className="font-mono text-[11.5px] text-apple-secondary">
                         {domain.productionFocus}
                       </span>
                     </div>

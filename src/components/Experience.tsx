@@ -71,7 +71,7 @@ function ExperienceCard({
                   {exp.company}
                 </h4>
                 {isCurrent && (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)]">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.04] dark:bg-white/[0.08] text-apple-secondary border border-[var(--separator)]">
                     Current
                   </span>
                 )}
@@ -105,7 +105,7 @@ function ExperienceCard({
               key={idx}
               className="flex items-start gap-2 text-[13px] sm:text-[14px] text-apple-secondary leading-relaxed"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal)] shrink-0 mt-2"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--label-tertiary)] shrink-0 mt-2"></span>
               <span className="text-apple-label/90">{renderHighlightedText(item)}</span>
             </li>
           ))}
@@ -126,7 +126,7 @@ function ExperienceCard({
                   key={idx}
                   className="flex items-start gap-2 text-[13px] sm:text-[14px] text-apple-secondary leading-relaxed"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal)] shrink-0 mt-2"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--label-tertiary)] shrink-0 mt-2"></span>
                   <span className="text-apple-label/90">{renderHighlightedText(item)}</span>
                 </li>
               ))}
