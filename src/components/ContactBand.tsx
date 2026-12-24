@@ -1,3 +1,5 @@
+import JakartaClock from '@/components/JakartaClock';
+
 const EMAIL = 'sendotjiamis9898@gmail.com';
 
 // Closing band: the page's primary action, set large.
@@ -17,6 +19,7 @@ export default function ContactBand() {
       <p data-reveal className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-apple-secondary">
         Open to remote iOS roles worldwide. Based in Jakarta.
       </p>
+      <JakartaClock />
     </section>
   );
 }
