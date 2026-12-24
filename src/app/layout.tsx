@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import CustomCursor from '@/components/CustomCursor';
 import './globals.css';
 
 const GA4_MEASUREMENT_ID = 'G-72G97X9CYK';
@@ -10,10 +9,6 @@ export const metadata: Metadata = {
   title: 'Sendo Tjiamis: iOS & AI Application Engineer',
   description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab. Ex-ByteDance (TikTok) & Tokopedia.',
   keywords: ['iOS Engineer', 'AI Application Engineer', 'Applied AI', 'Agentic Workflows', 'Swift', 'SwiftUI', 'UIKit', 'Mobile Developer', 'Grab', 'ByteDance', 'TikTok', 'Tokopedia', 'Sendo Tjiamis'],
-  icons: {
-    icon: '/assets/favicon.png',
-    apple: '/assets/favicon.png',
-  },
   openGraph: {
     title: 'Sendo Tjiamis: iOS & AI Application Engineer',
     description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab.',
@@ -76,7 +71,6 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="bg-apple-bg text-apple-label font-sans antialiased selection:bg-apple-tint/20 selection:text-current min-h-screen flex flex-col justify-between transition-colors duration-200 overflow-x-clip">
-        <CustomCursor />
         {children}
       </body>
     </html>

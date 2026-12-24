@@ -10,12 +10,12 @@
   --separator: rgba(24, 24, 27, 0.08);
   --separator-opaque: #e5e5ea;
 
-  /* 30% Harmonious Cool Pair: Technical Cobalt Blue + Mineral Teal (WCAG AA 4.7:1) */
-  --tint: #0066cc;
-  --tint-hover: #005bb5;
-  --tint-active: #004e9e;
-  --tint-soft: rgba(0, 102, 204, 0.08);
-  --tint-border: rgba(0, 102, 204, 0.2);
+  /* Single accent: Shu-iro Vermilion. Teal is for positive status only (available, copied). */
+  --tint: #d9381e;
+  --tint-hover: #b82e17;
+  --tint-active: #9e2411;
+  --tint-soft: rgba(217, 56, 30, 0.09);
+  --tint-border: rgba(217, 56, 30, 0.25);
 
   --teal: #0f766e;
   --teal-soft: rgba(15, 118, 110, 0.09);
@@ -63,12 +63,12 @@
   --separator: rgba(255, 255, 255, 0.09);
   --separator-opaque: #272a34;
 
-  /* 30% Harmonious Cool Pair: Luminous Cobalt Blue + Cyber Teal */
-  --tint: #3b9eff;
-  --tint-hover: #56adff;
-  --tint-active: #1f8fff;
-  --tint-soft: rgba(59, 158, 255, 0.12);
-  --tint-border: rgba(59, 158, 255, 0.26);
+  /* Single accent: Luminous Shu-iro Vermilion. Teal is for positive status only. */
+  --tint: #ff5a36;
+  --tint-hover: #ff7252;
+  --tint-active: #e6421e;
+  --tint-soft: rgba(255, 90, 54, 0.14);
+  --tint-border: rgba(255, 90, 54, 0.32);
 
   --teal: #2dd4bf;
   --teal-soft: rgba(45, 212, 191, 0.11);
@@ -105,31 +105,8 @@
   --terminal-card: #1e1e24;
 }
 
-/* Switch-Profile Page Accent Themes (Synced with SENDO-06 Rotary Knob & Switch Button) */
-html[data-switch-theme="thock"],
-:root:not([data-switch-theme]) {
-  --shuiro: #d9381e;
-  --shuiro-soft: rgba(217, 56, 30, 0.09);
-  --shuiro-border: rgba(217, 56, 30, 0.25);
-  --tint: #d9381e;
-  --tint-hover: #b82e17;
-  --tint-active: #9e2411;
-  --tint-soft: rgba(217, 56, 30, 0.09);
-  --tint-border: rgba(217, 56, 30, 0.25);
-}
-
-html.dark[data-switch-theme="thock"],
-.dark:not([data-switch-theme]) {
-  --shuiro: #ff5a36;
-  --shuiro-soft: rgba(255, 90, 54, 0.14);
-  --shuiro-border: rgba(255, 90, 54, 0.32);
-  --tint: #ff5a36;
-  --tint-hover: #ff7252;
-  --tint-active: #e6421e;
-  --tint-soft: rgba(255, 90, 54, 0.14);
-  --tint-border: rgba(255, 90, 54, 0.32);
-}
-
+/* Macropad switch profiles: the page's single accent follows the selected switch.
+   Linear Thock is the default vermilion above; these two override it. */
 html[data-switch-theme="tactile"] {
   --shuiro: #0066cc;
   --shuiro-soft: rgba(0, 102, 204, 0.09);
@@ -172,4 +149,76 @@ html.dark[data-switch-theme="clicky"] {
   --tint-active: #14b8a6;
   --tint-soft: rgba(45, 212, 191, 0.14);
   --tint-border: rgba(45, 212, 191, 0.32);
+}
+
+/* Scoped Zest Brand Tokens (Single-Signal Citrus Orange, WCAG AA Compliant) */
+[data-product="zest"] {
+  --zest-ink: #c2410c;
+  --zest-ink-hover: #9a3412;
+  --zest-ink-active: #7c2d12;
+  --zest-soft: rgba(194, 65, 12, 0.08);
+  --zest-border: rgba(194, 65, 12, 0.28);
+  --zest-cta-surface: #b83b0a;
+  --zest-cta-hover: #9a3412;
+  --zest-hud-border: rgba(234, 88, 12, 0.35);
+  --zest-hud-ring: rgba(234, 88, 12, 0.18);
+  --zest-hud-inset: rgba(255, 169, 77, 0.28);
+  --zest-hud-row-bg: linear-gradient(90deg, rgba(255, 107, 0, 0.14), rgba(245, 158, 11, 0.05));
+  --zest-hud-row-border: rgba(234, 88, 12, 0.4);
+  --zest-badge-bg: rgba(234, 88, 12, 0.12);
+  --zest-badge-text: #c2410c;
+  --zest-badge-border: rgba(194, 65, 12, 0.3);
+  --zest-spark: #ea580c;
+  --zest-danger: #dc2626;
+  --zest-danger-soft: rgba(220, 38, 38, 0.12);
+  --zest-danger-border: rgba(220, 38, 38, 0.28);
+
+  --tint: var(--zest-ink);
+  --tint-hover: var(--zest-ink-hover);
+  --tint-active: var(--zest-ink-active);
+  --tint-soft: var(--zest-soft);
+  --tint-border: var(--zest-border);
+  --shuiro: var(--zest-ink);
+  --shuiro-soft: var(--zest-soft);
+  --shuiro-border: var(--zest-border);
+  --teal: var(--zest-ink);
+  --teal-soft: var(--zest-soft);
+  --teal-border: var(--zest-border);
+  --card-shadow-hover: 0 8px 24px -4px rgba(194, 65, 12, 0.08);
+}
+
+.dark [data-product="zest"],
+html.dark [data-product="zest"] {
+  --zest-ink: #ff8a00;
+  --zest-ink-hover: #ffa233;
+  --zest-ink-active: #ea580c;
+  --zest-soft: rgba(255, 138, 0, 0.13);
+  --zest-border: rgba(255, 138, 0, 0.34);
+  --zest-cta-surface: #b83b0a;
+  --zest-cta-hover: #9a3412;
+  --zest-hud-border: rgba(255, 138, 0, 0.36);
+  --zest-hud-ring: rgba(255, 138, 0, 0.22);
+  --zest-hud-inset: rgba(255, 169, 77, 0.28);
+  --zest-hud-row-bg: linear-gradient(90deg, rgba(255, 107, 0, 0.16), rgba(245, 158, 11, 0.06));
+  --zest-hud-row-border: rgba(255, 138, 0, 0.45);
+  --zest-badge-bg: rgba(255, 138, 0, 0.18);
+  --zest-badge-text: #ffa233;
+  --zest-badge-border: rgba(255, 138, 0, 0.36);
+  --zest-spark: #ff9f2e;
+  --zest-danger: #f87171;
+  --zest-danger-soft: rgba(248, 113, 113, 0.16);
+  --zest-danger-border: rgba(248, 113, 113, 0.32);
+
+  --tint: var(--zest-ink);
+  --tint-hover: var(--zest-ink-hover);
+  --tint-active: var(--zest-ink-active);
+  --tint-soft: var(--zest-soft);
+  --tint-border: var(--zest-border);
+  --shuiro: var(--zest-ink);
+  --shuiro-soft: var(--zest-soft);
+  --shuiro-border: var(--zest-border);
+  --teal: var(--zest-ink);
+  --teal-soft: var(--zest-soft);
+  --teal-border: var(--zest-border);
+  --card-shadow-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.65);
 }

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function ZestPage() {
   return (
-    <>
+    <div data-product="zest" className="min-h-screen flex flex-col">
       <ZestNav />
       <main id="main-content" className="w-full max-w-5xl mx-auto px-5 sm:px-8 flex-1">
         <ZestHero />
@@ -54,6 +54,6 @@ export default function ZestPage() {
         <ZestDownload />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

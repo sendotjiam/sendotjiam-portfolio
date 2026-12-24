@@ -196,7 +196,7 @@ export default function IosSkillsGrid() {
       : SKILLS_DATA.filter((s) => s.category === selectedCategory);
 
   return (
-    <section id="skills" className="py-12 sm:py-16 border-t border-[var(--separator)]">
+    <section id="skills" className="py-12 sm:py-16">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div className="max-w-2xl">
@@ -208,7 +208,7 @@ export default function IosSkillsGrid() {
               10 Curated Skills
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mb-2">
+          <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mb-2">
             The Complete Apple Audit Suite
           </h2>
           <p className="text-[15px] text-apple-secondary leading-relaxed">

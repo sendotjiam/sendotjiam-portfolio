@@ -3,14 +3,14 @@ import { education } from '@/data/education';
 
 export default function Education() {
   return (
-    <section id="education" className="min-h-[100dvh] w-full py-16 flex flex-col justify-center border-t border-[var(--separator)] scroll-mt-16">
+    <section id="education" className="w-full py-9 lg:py-[60px] flex flex-col scroll-mt-16">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-8">
+      <div data-reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-10 lg:mb-14">
         <div>
           <h2 className="text-[13px] font-semibold text-apple-secondary">
             Background
           </h2>
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mt-1 text-balance">
+          <h3 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mt-2 text-balance min-w-0 [overflow-wrap:break-word]">
             Education &amp; Fellowships
           </h3>
         </div>
@@ -19,79 +19,52 @@ export default function Education() {
         </span>
       </div>
 
-      {/* Grid of Education Records */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
-        {education.map((item, idx) => {
-          const isFullWidth = idx === 0; // Bachelor Degree gets top priority full width or standard 2-col
-          return (
-            <div
-              key={item.id}
-              className={`apple-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between gap-4 ${
-                isFullWidth ? 'md:col-span-2' : ''
-              }`}
-            >
-              <div className="flex flex-col gap-3.5">
-                {/* Institution Header */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 shrink-0 shadow-apple-sm relative">
-                      <Image
-                        src={item.logo}
-                        alt={`${item.institution} logo`}
-                        width={48}
-                        height={48}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="text-[17px] font-bold text-apple-label">
-                        {item.degree}
-                      </h4>
-                      <p className="text-[14px] text-apple-secondary mt-0.5">
-                        {item.institution}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+      {/* One row per record, newest first */}
+      <ol className="w-full border-b border-[var(--separator)]">
+        {education.map((item) => (
+          <li
+            key={item.id}
+            data-reveal
+            className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-3 lg:gap-10 py-7 border-t border-[var(--separator)]"
+          >
+            <p className="text-[13px] font-medium text-apple-secondary tabular-nums lg:pt-2.5">
+              {item.date}
+            </p>
 
-                {/* Meta row: Date & GPA */}
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[12px] font-medium text-apple-secondary">
-                    {item.date}
-                  </span>
-                  {item.gpa && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)]">
-                      GPA {item.gpa} (Honors)
-                    </span>
-                  )}
+            <div className="min-w-0">
+              <div className="flex items-center gap-3">
+                <Image
+                  src={item.logo}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-[10px] object-cover border border-[var(--separator)] shrink-0"
+                />
+                <div className="min-w-0">
+                  <h4 className="text-[17px] font-bold text-apple-label leading-snug">{item.degree}</h4>
+                  <p className="text-[14px] text-apple-secondary leading-snug">
+                    {item.institution}
+                    {item.gpa && `, GPA ${item.gpa} (Honors)`}
+                  </p>
                 </div>
-
-                {/* Descriptions */}
-                <ul className="flex flex-col gap-2 pl-1">
-                  {item.desc.map((bullet, bulletIdx) => (
-                    <li key={bulletIdx} className="flex items-start gap-2.5 text-[14px] text-apple-secondary leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal)] shrink-0 mt-2"></span>
-                      <span className="text-apple-label/90">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              {/* Bottom Skills Pills */}
-              <div className="pt-3 border-t border-[var(--separator)] flex flex-wrap gap-1.5">
-                {item.skills.map((s) => (
-                  <span
-                    key={s}
-                    className="px-2.5 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.05] text-[12px] font-medium text-apple-secondary"
-                  >
-                    {s}
-                  </span>
+              <ul className="mt-4 flex flex-col gap-2.5 max-w-[68ch]">
+                {item.desc.map((bullet, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-apple-secondary">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--label-tertiary)] shrink-0 mt-[9px]" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
+
+              <p className="mt-3 max-w-[68ch] text-[13px] leading-relaxed text-apple-tertiary">
+                {item.skills.join(', ')}
+              </p>
             </div>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

@@ -136,12 +136,7 @@ export default function RecentProjectsModal({ isOpen, onClose }: RecentProjectsM
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {indieProjects.map((project) => {
               const isShowcase = Boolean(project.detailUrl);
-              const accentColor =
-                project.id === 'ios-agent-skills'
-                  ? 'var(--teal)'
-                  : project.id === 'zest'
-                    ? 'var(--shuiro)'
-                    : 'var(--tint)';
+              const accentColor = 'var(--tint)';
 
               return (
                 <div

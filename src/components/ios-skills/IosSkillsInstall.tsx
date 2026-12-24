@@ -29,10 +29,10 @@ export default function IosSkillsInstall() {
   };
 
   return (
-    <section id="install" className="py-12 sm:py-20 border-t border-[var(--separator)]">
+    <section id="install" className="py-12 sm:py-20">
       <div className="apple-card p-5 sm:p-10 rounded-2xl sm:rounded-3xl shadow-apple-md text-center max-w-4xl mx-auto relative overflow-hidden">
         <div className="relative z-10 max-w-2xl mx-auto">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-apple-label mb-4">
+          <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mb-4">
             Installation &amp; Xcode CI Integration
           </h2>
           <p className="text-[15px] sm:text-[16px] text-apple-secondary leading-relaxed mb-8">

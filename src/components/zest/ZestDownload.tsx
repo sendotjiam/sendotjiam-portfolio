@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function ZestDownload() {
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
@@ -15,7 +16,7 @@ export default function ZestDownload() {
   const buildCmd = 'git clone https://github.com/sendotjiam/zest.git && cd zest && ./package-app.sh';
 
   return (
-    <section id="download" className="py-16 sm:py-24 border-t border-[var(--separator)]">
+    <section id="download" className="py-16 sm:py-24 scroll-mt-16">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-6">
@@ -24,7 +25,7 @@ export default function ZestDownload() {
               <span className="font-mono text-[12px] font-bold text-[var(--shuiro)]">06</span>
               <span>Setup &amp; Releases</span>
             </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mt-1 text-balance">
+            <h3 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mt-1 text-balance">
               Quick Installation
             </h3>
             <p className="text-[14px] text-apple-secondary mt-1">
@@ -36,11 +37,37 @@ export default function ZestDownload() {
           </span>
         </div>
 
+        {/* Hardware Hotkey Spotlight */}
+        <figure className="mb-8 rounded-2xl p-4 sm:p-6 bg-apple-bg-grouped border border-[var(--zest-border)] grid grid-cols-1 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-5 sm:gap-7 items-center">
+          <div className="flex flex-col gap-2.5 min-w-0">
+            <span className="text-[11px] font-semibold text-[var(--zest-ink)]">
+              Hardware-First Ergonomics
+            </span>
+            <h4 className="text-lg sm:text-xl font-bold tracking-tight text-apple-label text-balance">
+              Built for muscle memory on the home row
+            </h4>
+            <figcaption className="text-[13px] text-apple-secondary leading-relaxed">
+              One global Carbon hotkey (<kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-apple-label font-mono text-[12px] border border-[var(--separator)]">⌘⇧V</kbd>) summons the HUD adjacent to your cursor, followed by a single digit tap to inject without touching the mouse.
+            </figcaption>
+          </div>
+          <div className="rounded-xl overflow-hidden border border-[var(--zest-hud-border)] bg-black min-w-0">
+            <Image
+              src="/assets/zest-keycap-macro.jpg"
+              alt="Matte black anodized aluminum mechanical keyboard corner with Command, Shift, and a translucent citrus-orange V artisan keycap"
+              width={1376}
+              height={768}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 420px"
+              className="w-full h-auto block object-cover aspect-video"
+            />
+          </div>
+        </figure>
+
         {/* Installation Options Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           {/* Option 1: Direct Download */}
-          <div className="apple-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between border-2 border-apple-tint/30 shadow-apple-md relative overflow-hidden">
-            <div className="absolute top-0 right-0 px-3 py-1 bg-apple-tint text-white text-[11px] font-bold rounded-bl-xl">
+          <div className="apple-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between border-2 border-[var(--zest-border)] shadow-apple-md relative overflow-hidden">
+            <div className="absolute top-0 right-0 px-3 py-1 bg-[var(--zest-cta-surface)] text-white text-[11px] font-bold rounded-bl-xl">
               Recommended
             </div>
 
@@ -69,12 +96,12 @@ export default function ZestDownload() {
                 href="https://github.com/sendotjiam/zest/releases"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[14px] font-semibold bg-apple-tint text-white hover:bg-apple-tint-hover active:scale-[0.98] transition-colors shadow-apple-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[14px] font-semibold bg-[var(--zest-cta-surface)] text-white hover:bg-[var(--zest-cta-hover)] active:scale-[0.98] transition-colors shadow-apple-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] whitespace-nowrap"
               >
                 <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>Download Zest (v1.2.0 DMG)</span>
+                <span>Download v1.2.0 DMG</span>
               </a>
 
               {/* Gatekeeper Tip */}
@@ -151,7 +178,7 @@ export default function ZestDownload() {
             href="https://github.com/sendotjiam/zest/blob/main/PRIVACY.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 px-4 py-2 rounded-xl text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/5 border border-[var(--separator)] font-medium text-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+            className="shrink-0 min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/5 border border-[var(--separator)] font-medium text-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
           >
             Read Privacy Policy (Zero Telemetry)
           </a>

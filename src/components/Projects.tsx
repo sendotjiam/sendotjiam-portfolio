@@ -8,7 +8,7 @@ import { projects, ProjectItem } from '@/data/projects';
 type ProjectTrack = 'all' | 'company' | 'personal';
 
 export default function Projects() {
-  const [activeTrack, setActiveTrack] = useState<ProjectTrack>('all');
+  const [activeTrack, setActiveTrack] = useState<ProjectTrack>('personal'); // company apps lead in WorkStage above
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -129,14 +129,14 @@ export default function Projects() {
   const personalCount = projects.filter((p) => p.track === 'personal').length;
 
   return (
-    <section id="projects" className="min-h-[100dvh] w-full py-16 flex flex-col justify-center border-t border-[var(--separator)] scroll-mt-16">
+    <section id="projects" className="w-full py-9 lg:py-[60px] flex flex-col scroll-mt-16">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-8">
+      <div data-reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-10 lg:mb-14">
         <div>
           <h2 className="text-[13px] font-semibold text-apple-secondary">
             Selected Work
           </h2>
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mt-1 text-balance">
+          <h3 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mt-2 text-balance min-w-0 [overflow-wrap:break-word]">
             Featured Projects &amp; Products
           </h3>
         </div>

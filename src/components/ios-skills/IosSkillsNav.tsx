@@ -12,19 +12,8 @@ const NAV_LINKS = [
   { label: 'Install', href: '#install' },
 ];
 
-const SWITCH_PROFILES: {
-  id: 'thock' | 'tactile' | 'clicky';
-  name: string;
-  dotColor: string;
-}[] = [
-  { id: 'thock', name: 'Linear Thock', dotColor: 'bg-[#d9381e]' },
-  { id: 'tactile', name: 'Holy Panda', dotColor: 'bg-[#0066cc]' },
-  { id: 'clicky', name: 'Kailh Jade', dotColor: 'bg-[#0d9488]' },
-];
-
 export default function IosSkillsNav() {
   const [isDark, setIsDark] = useState<boolean>(false);
-  const [switchProfile, setSwitchProfile] = useState<'thock' | 'tactile' | 'clicky'>('thock');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
 
@@ -33,19 +22,7 @@ export default function IosSkillsNav() {
     const isDarkMode = document.documentElement.classList.contains('dark');
     setIsDark(isDarkMode);
 
-    const initialSwitch = (document.documentElement.dataset.switchTheme ||
-      localStorage.getItem('switchProfile') ||
-      'thock') as 'thock' | 'tactile' | 'clicky';
-    setSwitchProfile(initialSwitch);
-
-    const onSwitchChange = (e: CustomEvent<{ profile: 'thock' | 'tactile' | 'clicky' }>) => {
-      if (e.detail?.profile) {
-        setSwitchProfile(e.detail.profile);
-      }
-    };
-    window.addEventListener('switch-profile-change' as any, onSwitchChange);
     return () => {
-      window.removeEventListener('switch-profile-change' as any, onSwitchChange);
     };
   }, []);
 
@@ -62,25 +39,6 @@ export default function IosSkillsNav() {
       localStorage.setItem('theme', 'light');
     }
   };
-
-  const cycleSwitchProfile = () => {
-    const currentIdx = SWITCH_PROFILES.findIndex((p) => p.id === switchProfile);
-    const nextProfile = SWITCH_PROFILES[(currentIdx + 1) % SWITCH_PROFILES.length];
-    setSwitchProfile(nextProfile.id);
-    document.documentElement.dataset.switchTheme = nextProfile.id;
-    try {
-      localStorage.setItem('switchProfile', nextProfile.id);
-      window.dispatchEvent(
-        new CustomEvent('switch-profile-change', {
-          detail: { profile: nextProfile.id, name: nextProfile.name },
-        })
-      );
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  const currentSwitch = SWITCH_PROFILES.find((p) => p.id === switchProfile) || SWITCH_PROFILES[0];
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 apple-glass transition-colors duration-200">
@@ -137,7 +95,7 @@ export default function IosSkillsNav() {
         {/* Center: Desktop Nav Anchors */}
         <nav
           aria-label="iOS Agent Skills In-page Navigation"
-          className="hidden md:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
+          className="hidden lg:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -169,23 +127,6 @@ export default function IosSkillsNav() {
             <span>GitHub</span>
           </a>
 
-          {/* Keypad Switch Theme Toggle */}
-          {mounted && (
-            <button
-              type="button"
-              onClick={cycleSwitchProfile}
-              aria-label={`Keypad switch profile: ${currentSwitch.name}. Click to switch theme.`}
-              title={`Keypad switch profile: ${currentSwitch.name} (Click to switch)`}
-              className="min-h-[36px] px-2.5 sm:px-3 rounded-full text-[12px] font-medium text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active border border-black/5 dark:border-white/10"
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${currentSwitch.dotColor} shrink-0 animate-pulse`}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline font-mono">{currentSwitch.name}</span>
-            </button>
-          )}
-
           {/* Theme switcher */}
           <button
             type="button"
@@ -211,7 +152,7 @@ export default function IosSkillsNav() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden w-11 h-11 rounded-full flex items-center justify-center text-apple-secondary hover:text-apple-label hover:bg-black/[0.05] dark:hover:bg-white/[0.1] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-colors apple-btn-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+            className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-apple-secondary hover:text-apple-label hover:bg-black/[0.05] dark:hover:bg-white/[0.1] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-colors apple-btn-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
           >
             {mobileMenuOpen ? (
               <svg aria-hidden="true" className="w-5 h-5 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -228,7 +169,7 @@ export default function IosSkillsNav() {
 
       {/* Mobile Slide-down Navigation Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden apple-glass border-b border-[var(--separator)] px-6 py-4 animate-in fade-in duration-150">
+        <div className="lg:hidden apple-glass border-b border-[var(--separator)] px-6 py-4 animate-in fade-in duration-150">
           <nav className="flex flex-col gap-1" aria-label="iOS Agent Skills Mobile Navigation">
             {/* Return to Portfolio Pill */}
             <Link
