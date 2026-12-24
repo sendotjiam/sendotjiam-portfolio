@@ -16,7 +16,7 @@ export default function ZestDownload() {
   const buildCmd = 'git clone https://github.com/sendotjiam/zest.git && cd zest && ./package-app.sh';
 
   return (
-    <section id="download" className="py-16 sm:py-24 border-t border-[var(--separator)] scroll-mt-16">
+    <section id="download" className="py-16 sm:py-24 scroll-mt-16">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-6">
@@ -25,7 +25,7 @@ export default function ZestDownload() {
               <span className="font-mono text-[12px] font-bold text-[var(--shuiro)]">06</span>
               <span>Setup &amp; Releases</span>
             </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mt-1 text-balance">
+            <h3 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mt-1 text-balance">
               Quick Installation
             </h3>
             <p className="text-[14px] text-apple-secondary mt-1">

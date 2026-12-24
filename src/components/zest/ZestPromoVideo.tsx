@@ -13,7 +13,7 @@ export default function ZestPromoVideo() {
             </span>
             <h2
               id="zest-demo-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label"
+              className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label"
             >
               See Zest in Action
             </h2>

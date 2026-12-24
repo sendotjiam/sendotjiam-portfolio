@@ -76,7 +76,7 @@ export default function ZestFeatures() {
   ];
 
   return (
-    <section id="features" className="py-16 sm:py-20 border-t border-[var(--separator)] scroll-mt-16">
+    <section id="features" className="py-16 sm:py-20 scroll-mt-16">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-6">
@@ -85,7 +85,7 @@ export default function ZestFeatures() {
               <span className="font-mono text-[12px] font-bold text-[var(--shuiro)]">03</span>
               <span>Capabilities</span>
             </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mt-1 text-balance">
+            <h3 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mt-1 text-balance">
               Complete Feature Set
             </h3>
             <p className="text-[14px] text-apple-secondary mt-1">

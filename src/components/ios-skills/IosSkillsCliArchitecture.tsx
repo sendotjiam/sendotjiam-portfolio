@@ -75,7 +75,7 @@ cancellable = publisher.assign(to: \\.value, on: self)
 // ios-audit:ignore-all`;
 
   return (
-    <section id="cli" className="py-12 sm:py-16 border-t border-[var(--separator)]">
+    <section id="cli" className="py-12 sm:py-16">
       {/* Header */}
       <div className="max-w-3xl mb-8">
         <div className="flex items-center gap-2 mb-2">
@@ -86,7 +86,7 @@ cancellable = publisher.assign(to: \\.value, on: self)
             Zero Dependencies
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-apple-label mb-3">
+        <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.03em] text-apple-label mb-3">
           CLI, Xcode Build Phases & GitHub CI
         </h2>
         <p className="text-[15px] text-apple-secondary leading-relaxed">
