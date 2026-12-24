@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { motion, MotionConfig } from 'framer-motion';
 import RecentProjectsModal from '@/components/RecentProjectsModal';
 
 const NAV_ITEMS = [
@@ -105,7 +106,8 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Desktop section links */}
+        {/* Desktop section links: the active pill slides between them */}
+        <MotionConfig reducedMotion="user">
         <nav
           aria-label="Section navigation"
           className="hidden lg:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
@@ -117,15 +119,24 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'true' : undefined}
-                className={`px-3 py-1 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint ${
-                  isActive ? 'text-apple-label bg-apple-card shadow-apple-sm' : 'text-apple-secondary hover:text-apple-label'
+                className={`relative px-3 py-1 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint ${
+                  isActive ? 'text-apple-label' : 'text-apple-secondary hover:text-apple-label'
                 }`}
               >
-                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-apple-card shadow-apple-sm"
+                    transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
+                  />
+                )}
+                <span className="relative">{item.label}</span>
               </a>
             );
           })}
         </nav>
+        </MotionConfig>
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5">
