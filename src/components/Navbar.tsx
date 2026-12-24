@@ -6,25 +6,15 @@ import RecentProjectsModal from '@/components/RecentProjectsModal';
 
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
 ];
 
-const SWITCH_PROFILES: {
-  id: 'thock' | 'tactile' | 'clicky';
-  name: string;
-  dotColor: string;
-}[] = [
-  { id: 'thock', name: 'Linear Thock', dotColor: 'bg-[#d9381e]' },
-  { id: 'tactile', name: 'Holy Panda', dotColor: 'bg-[#0066cc]' },
-  { id: 'clicky', name: 'Kailh Jade', dotColor: 'bg-[#0d9488]' },
-];
-
 export default function Navbar() {
   const [isDark, setIsDark] = useState<boolean>(false);
-  const [switchProfile, setSwitchProfile] = useState<'thock' | 'tactile' | 'clicky'>('thock');
   const [activeSection, setActiveSection] = useState<string>('about');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [projectsModalOpen, setProjectsModalOpen] = useState<boolean>(false);
@@ -35,18 +25,6 @@ export default function Navbar() {
     setMounted(true);
     const isDarkMode = document.documentElement.classList.contains('dark');
     setIsDark(isDarkMode);
-
-    const initialSwitch = (document.documentElement.dataset.switchTheme ||
-      localStorage.getItem('switchProfile') ||
-      'thock') as 'thock' | 'tactile' | 'clicky';
-    setSwitchProfile(initialSwitch);
-
-    const onSwitchChange = (e: CustomEvent<{ profile: 'thock' | 'tactile' | 'clicky' }>) => {
-      if (e.detail?.profile) {
-        setSwitchProfile(e.detail.profile);
-      }
-    };
-    window.addEventListener('switch-profile-change' as any, onSwitchChange);
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
@@ -80,7 +58,6 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleGlobalKeyDown);
-      window.removeEventListener('switch-profile-change' as any, onSwitchChange);
     };
   }, []);
 
@@ -97,23 +74,6 @@ export default function Navbar() {
       localStorage.setItem('theme', 'light');
     }
   };
-
-  const cycleSwitchProfile = () => {
-    const currentIdx = SWITCH_PROFILES.findIndex((p) => p.id === switchProfile);
-    const nextProfile = SWITCH_PROFILES[(currentIdx + 1) % SWITCH_PROFILES.length];
-    setSwitchProfile(nextProfile.id);
-    document.documentElement.dataset.switchTheme = nextProfile.id;
-    try {
-      localStorage.setItem('switchProfile', nextProfile.id);
-      window.dispatchEvent(
-        new CustomEvent('switch-profile-change', {
-          detail: { profile: nextProfile.id, name: nextProfile.name },
-        })
-      );
-    } catch {}
-  };
-
-  const currentSwitch = SWITCH_PROFILES.find((p) => p.id === switchProfile) || SWITCH_PROFILES[0];
 
   return (
     <header
@@ -145,6 +105,28 @@ export default function Navbar() {
           </span>
         </a>
 
+        {/* Desktop section links */}
+        <nav
+          aria-label="Section navigation"
+          className="hidden lg:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.href.replace('#', '');
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'true' : undefined}
+                className={`px-3 py-1 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint ${
+                  isActive ? 'text-apple-label bg-apple-card shadow-apple-sm' : 'text-apple-secondary hover:text-apple-label'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
         {/* Right Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Recent Projects Modal Trigger */}
@@ -155,30 +137,12 @@ export default function Navbar() {
             aria-expanded={projectsModalOpen}
             className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13px] font-semibold text-apple-label bg-black/[0.04] dark:bg-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.14] border border-[var(--separator)] transition-colors apple-btn-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint min-h-[36px]"
           >
-            <span className="w-2 h-2 rounded-full bg-[var(--teal)] shrink-0" aria-hidden="true" />
             <span className="sm:hidden">Projects</span>
             <span className="hidden sm:inline">My Recent Projects</span>
             <span className="hidden md:inline-flex items-center text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-apple-tertiary border border-black/5 dark:border-white/10">
               ⌘K
             </span>
           </button>
-
-          {/* Keypad Switch Theme Toggle */}
-          {mounted && (
-            <button
-              type="button"
-              onClick={cycleSwitchProfile}
-              aria-label={`Keypad switch profile: ${currentSwitch.name}. Click to switch theme.`}
-              title={`Keypad switch profile: ${currentSwitch.name} (Click to switch)`}
-              className="min-h-[36px] px-2.5 sm:px-3 rounded-full text-[12px] font-medium text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active border border-black/5 dark:border-white/10"
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${currentSwitch.dotColor} shrink-0 animate-pulse`}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline font-mono">{currentSwitch.name}</span>
-            </button>
-          )}
 
           {/* Dark / Light Mode Switcher with 44px hit target */}
           <button
@@ -236,7 +200,6 @@ export default function Navbar() {
               className="flex items-center justify-between min-h-[44px] px-3.5 mb-2 rounded-xl text-[15px] font-semibold text-apple-label bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)] hover:bg-black/[0.08] dark:hover:bg-white/[0.14] transition-colors"
             >
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--teal)] shrink-0" aria-hidden="true" />
                 <span>My Recent Projects</span>
               </span>
               <span className="text-[12px] text-apple-tertiary font-mono">4 Apps ▾</span>
