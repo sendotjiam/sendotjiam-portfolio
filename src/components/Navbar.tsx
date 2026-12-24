@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, MotionConfig } from 'framer-motion';
 import RecentProjectsModal from '@/components/RecentProjectsModal';
 
 const NAV_ITEMS = [
@@ -21,6 +20,29 @@ export default function Navbar() {
   const [projectsModalOpen, setProjectsModalOpen] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
   const [scrolledPastHero, setScrolledPastHero] = useState<boolean>(false);
+  const navRef = useRef<HTMLElement>(null);
+  // One pill layer fills the link row; clip-path cuts it down to the active link, so moving
+  // between links is a clip-path transition with no layout work and no stretched corners.
+  const [pillClip, setPillClip] = useState<string>('inset(0 50% 0 50% round 999px)');
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const nav = navRef.current;
+      const link = nav?.querySelector<HTMLElement>(`[data-nav-link="#${activeSection}"]`);
+      if (!nav || !link || nav.offsetWidth === 0) {
+        setPillClip('inset(0 50% 0 50% round 999px)');
+        return;
+      }
+      // offsetLeft is measured from the nav's padding edge; the pill layer sits inside the padding.
+      const pad = parseFloat(getComputedStyle(nav).paddingLeft);
+      const left = link.offsetLeft - pad;
+      const right = nav.clientWidth - pad * 2 - left - link.offsetWidth;
+      setPillClip(`inset(0 ${Math.max(0, right)}px 0 ${Math.max(0, left)}px round 999px)`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeSection]);
 
   useEffect(() => {
     setMounted(true);
@@ -107,11 +129,16 @@ export default function Navbar() {
         </a>
 
         {/* Desktop section links: the active pill slides between them */}
-        <MotionConfig reducedMotion="user">
         <nav
+          ref={navRef}
           aria-label="Section navigation"
-          className="hidden lg:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
+          className="relative hidden lg:flex items-center p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-[var(--separator)]"
         >
+          <span
+            aria-hidden="true"
+            className="absolute inset-1 rounded-full bg-apple-card pointer-events-none transition-[clip-path] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ clipPath: pillClip }}
+          />
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.href.replace('#', '');
             return (
@@ -119,24 +146,16 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'true' : undefined}
+                data-nav-link={item.href}
                 className={`relative px-3 py-1 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint ${
                   isActive ? 'text-apple-label' : 'text-apple-secondary hover:text-apple-label'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-apple-card shadow-apple-sm"
-                    transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
-                  />
-                )}
-                <span className="relative">{item.label}</span>
+                {item.label}
               </a>
             );
           })}
         </nav>
-        </MotionConfig>
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5">
