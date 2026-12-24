@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import CustomCursor from '@/components/CustomCursor';
 import './globals.css';
 
 const GA4_MEASUREMENT_ID = 'G-72G97X9CYK';
@@ -76,7 +75,6 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="bg-apple-bg text-apple-label font-sans antialiased selection:bg-apple-tint/20 selection:text-current min-h-screen flex flex-col justify-between transition-colors duration-200 overflow-x-clip">
-        <CustomCursor />
         {children}
       </body>
     </html>

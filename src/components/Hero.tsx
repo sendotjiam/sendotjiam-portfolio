@@ -23,7 +23,6 @@ const Macropad3D = dynamic(() => import('@/components/Macropad3D'), {
           <a href="#experience" className="px-3 py-1 rounded-full bg-apple-card border border-[var(--separator)] text-[12px] font-medium text-apple-label">Experience</a>
           <a href="#projects" className="px-3 py-1 rounded-full bg-apple-card border border-[var(--separator)] text-[12px] font-medium text-apple-label">Projects</a>
           <a href="#skills" className="px-3 py-1 rounded-full bg-apple-card border border-[var(--separator)] text-[12px] font-medium text-apple-label">Skills</a>
-          <a href="#languages" className="px-3 py-1 rounded-full bg-apple-card border border-[var(--separator)] text-[12px] font-medium text-apple-label">Languages</a>
           <a href="#education" className="px-3 py-1 rounded-full bg-apple-card border border-[var(--separator)] text-[12px] font-medium text-apple-label">Education</a>
         </nav>
       </noscript>
@@ -197,14 +196,6 @@ export default function Hero() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2400);
   };
-
-  const corePillars = [
-    { title: 'Swift & Concurrency', subtitle: 'Modern Threading & Data-Race Safety' },
-    { title: 'SwiftUI & UIKit', subtitle: 'Declarative & High-Throughput UI' },
-    { title: 'Clean Architecture & VIPER', subtitle: 'Modular Enterprise Architecture' },
-    { title: 'Unit Tests & Code Quality', subtitle: 'Automated Testing & Code Reliability' },
-    { title: 'Agentic AI Harnesses', subtitle: 'Antigravity, Claude & Codex Workflows' },
-  ];
 
   return (
     <section id="about" className="min-h-[100dvh] py-16 sm:py-20 flex flex-col justify-center gap-10 w-full">
@@ -443,30 +434,6 @@ export default function Hero() {
               skipAssembly={loaderStage === 'ready' || hasMacropadAssembled()}
             />
           </div>
-        </div>
-      </div>
-
-      {/* Engineering Pillars Banner */}
-      <div className="w-full pt-8 mt-4 border-t border-[var(--separator)]">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {corePillars.map((pillar, idx) => (
-            <div
-              key={pillar.title}
-              className="apple-card p-3.5 rounded-xl flex flex-col justify-between gap-1.5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-apple-label leading-tight">
-                  {pillar.title}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-[var(--teal)] shrink-0">
-                  0{idx + 1}
-                </span>
-              </div>
-              <span className="text-[11px] text-apple-secondary leading-snug">
-                {pillar.subtitle}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

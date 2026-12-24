@@ -29,6 +29,7 @@ export default function Footer() {
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal)] shrink-0" aria-hidden="true" />
             <span className="whitespace-nowrap">Jakarta &amp; Remote Worldwide</span>
           </div>
+          <p className="text-apple-tertiary text-[12px] sm:text-[13px]">Fluent in English and Indonesian</p>
         </div>
 
         {/* Right Column: Clean, Responsive Navigation Links + Contact CTA */}
