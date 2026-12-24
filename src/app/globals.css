@@ -24,6 +24,45 @@ button {
   color: var(--hud-color);
 }
 
+.zest-hud-specular::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--zest-amber-from), transparent);
+}
+
+@keyframes zest-spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--zest-tx), var(--zest-ty)) scale(0.25);
+  }
+}
+
+.zest-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--zest-spark);
+  opacity: 0;
+  pointer-events: none;
+  animation: zest-spark-burst 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zest-spark {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--bg);

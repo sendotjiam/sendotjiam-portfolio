@@ -173,3 +173,75 @@ html.dark[data-switch-theme="clicky"] {
   --tint-soft: rgba(45, 212, 191, 0.14);
   --tint-border: rgba(45, 212, 191, 0.32);
 }
+
+/* Scoped Zest Brand Tokens (Single-Signal Citrus Orange, WCAG AA Compliant) */
+[data-product="zest"] {
+  --zest-ink: #c2410c;
+  --zest-ink-hover: #9a3412;
+  --zest-ink-active: #7c2d12;
+  --zest-soft: rgba(194, 65, 12, 0.08);
+  --zest-border: rgba(194, 65, 12, 0.28);
+  --zest-cta-surface: #b83b0a;
+  --zest-cta-hover: #9a3412;
+  --zest-hud-border: rgba(234, 88, 12, 0.35);
+  --zest-hud-ring: rgba(234, 88, 12, 0.18);
+  --zest-hud-inset: rgba(255, 169, 77, 0.28);
+  --zest-hud-row-bg: linear-gradient(90deg, rgba(255, 107, 0, 0.14), rgba(245, 158, 11, 0.05));
+  --zest-hud-row-border: rgba(234, 88, 12, 0.4);
+  --zest-badge-bg: rgba(234, 88, 12, 0.12);
+  --zest-badge-text: #c2410c;
+  --zest-badge-border: rgba(194, 65, 12, 0.3);
+  --zest-spark: #ea580c;
+  --zest-danger: #dc2626;
+  --zest-danger-soft: rgba(220, 38, 38, 0.12);
+  --zest-danger-border: rgba(220, 38, 38, 0.28);
+
+  --tint: var(--zest-ink);
+  --tint-hover: var(--zest-ink-hover);
+  --tint-active: var(--zest-ink-active);
+  --tint-soft: var(--zest-soft);
+  --tint-border: var(--zest-border);
+  --shuiro: var(--zest-ink);
+  --shuiro-soft: var(--zest-soft);
+  --shuiro-border: var(--zest-border);
+  --teal: var(--zest-ink);
+  --teal-soft: var(--zest-soft);
+  --teal-border: var(--zest-border);
+  --card-shadow-hover: 0 8px 24px -4px rgba(194, 65, 12, 0.08);
+}
+
+.dark [data-product="zest"],
+html.dark [data-product="zest"] {
+  --zest-ink: #ff8a00;
+  --zest-ink-hover: #ffa233;
+  --zest-ink-active: #ea580c;
+  --zest-soft: rgba(255, 138, 0, 0.13);
+  --zest-border: rgba(255, 138, 0, 0.34);
+  --zest-cta-surface: #b83b0a;
+  --zest-cta-hover: #9a3412;
+  --zest-hud-border: rgba(255, 138, 0, 0.36);
+  --zest-hud-ring: rgba(255, 138, 0, 0.22);
+  --zest-hud-inset: rgba(255, 169, 77, 0.28);
+  --zest-hud-row-bg: linear-gradient(90deg, rgba(255, 107, 0, 0.16), rgba(245, 158, 11, 0.06));
+  --zest-hud-row-border: rgba(255, 138, 0, 0.45);
+  --zest-badge-bg: rgba(255, 138, 0, 0.18);
+  --zest-badge-text: #ffa233;
+  --zest-badge-border: rgba(255, 138, 0, 0.36);
+  --zest-spark: #ff9f2e;
+  --zest-danger: #f87171;
+  --zest-danger-soft: rgba(248, 113, 113, 0.16);
+  --zest-danger-border: rgba(248, 113, 113, 0.32);
+
+  --tint: var(--zest-ink);
+  --tint-hover: var(--zest-ink-hover);
+  --tint-active: var(--zest-ink-active);
+  --tint-soft: var(--zest-soft);
+  --tint-border: var(--zest-border);
+  --shuiro: var(--zest-ink);
+  --shuiro-soft: var(--zest-soft);
+  --shuiro-border: var(--zest-border);
+  --teal: var(--zest-ink);
+  --teal-soft: var(--zest-soft);
+  --teal-border: var(--zest-border);
+  --card-shadow-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.65);
+}

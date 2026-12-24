@@ -57,7 +57,7 @@ export default function ZestComparison() {
   ];
 
   return (
-    <section id="why" className="py-16 sm:py-20 border-t border-[var(--separator)]">
+    <section id="why" className="py-16 sm:py-20 border-t border-[var(--separator)] scroll-mt-16">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-6">

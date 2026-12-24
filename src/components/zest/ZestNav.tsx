@@ -84,12 +84,12 @@ export default function ZestNav() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 apple-glass transition-colors duration-200">
-      <div className="h-14 max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-3">
+      <div className="h-14 max-w-5xl mx-auto px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Back to Portfolio + Zest Brand */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <Link
             href="/"
-            className="group flex items-center gap-1.5 text-[13px] font-medium text-apple-secondary hover:text-apple-label transition-colors min-h-[44px] py-1 px-2.5 sm:px-3 rounded-full hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active"
+            className="group flex items-center justify-center sm:justify-start gap-1.5 text-[13px] font-medium text-apple-secondary hover:text-apple-label transition-colors min-w-[44px] min-h-[44px] py-1 px-2 sm:px-3 rounded-full hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active"
             title="Return to Sendo's Portfolio"
           >
             <svg
@@ -147,7 +147,7 @@ export default function ZestNav() {
         </nav>
 
         {/* Right: GitHub Star & Theme Switcher */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <a
             href="https://github.com/sendotjiam/zest"
             target="_blank"
@@ -172,10 +172,10 @@ export default function ZestNav() {
               onClick={cycleSwitchProfile}
               aria-label={`Keypad switch profile: ${currentSwitch.name}. Click to switch theme.`}
               title={`Keypad switch profile: ${currentSwitch.name} (Click to switch)`}
-              className="min-h-[36px] px-2.5 sm:px-3 rounded-full text-[12px] font-medium text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active border border-black/5 dark:border-white/10"
+              className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] px-2.5 sm:px-3 rounded-full text-[12px] font-medium text-apple-secondary hover:text-apple-label bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint apple-btn-active border border-black/5 dark:border-white/10"
             >
               <span
-                className={`w-2 h-2 rounded-full ${currentSwitch.dotColor} shrink-0 animate-pulse`}
+                className={`w-2 h-2 rounded-full ${currentSwitch.dotColor} shrink-0`}
                 aria-hidden="true"
               />
               <span className="hidden sm:inline font-mono">{currentSwitch.name}</span>

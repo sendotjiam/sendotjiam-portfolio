@@ -342,6 +342,7 @@ export default function ZestSimulator() {
   // Editor State
   const [pastedCode, setPastedCode] = useState<string>('// Target cursor ready for 1-tap paste...\n');
   const [lastPastedTime, setLastPastedTime] = useState<number | null>(null);
+  const [pasteBurstKey, setPasteBurstKey] = useState<number>(0);
   const [audioMuted, setAudioMuted] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [showPrefToast, setShowPrefToast] = useState(false);
@@ -410,6 +411,7 @@ export default function ZestSimulator() {
       setPreviewItem(null);
       setTransformItem(null);
       setLastPastedTime(Number((Math.random() * 1.5 + 2.1).toFixed(1))); // 2.1 - 3.6ms
+      setPasteBurstKey((prev) => prev + 1);
     },
     [playThock]
   );
@@ -674,7 +676,7 @@ export default function ZestSimulator() {
   };
 
   return (
-    <section id="simulator" className="py-16 sm:py-20 border-t border-[var(--separator)]">
+    <section id="simulator" className="py-16 sm:py-20 border-t border-[var(--separator)] scroll-mt-16">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-6">
@@ -740,24 +742,33 @@ export default function ZestSimulator() {
           {/* Workbench Body */}
           <div className="relative min-h-[460px] sm:min-h-[500px] p-5 sm:p-7 font-mono text-[13px] sm:text-[14px] bg-apple-bg-grouped flex flex-col justify-between">
             {/* Target Editor Text */}
-            <div className="overflow-x-auto whitespace-pre-wrap sm:whitespace-pre break-words leading-relaxed text-apple-label">
+            <div className="order-1 overflow-x-auto whitespace-pre-wrap sm:whitespace-pre break-words leading-relaxed text-apple-label">
               <div className="text-apple-tertiary select-none font-sans text-[11px] sm:text-[12px] truncate">// Active Document: ConfigurationService.swift</div>
               <div className="text-apple-tertiary select-none font-sans text-[11px] sm:text-[12px] truncate">// Target caret remains focused without window defocusing:</div>
               <br />
-              <span className="text-[var(--tint)]">{pastedCode}</span>
-              <span aria-hidden="true" className="inline-block w-2 h-4 bg-apple-tint animate-pulse ml-0.5 align-middle" />
+              <span className="text-[var(--zest-ink)]">{pastedCode}</span>
+              <span aria-hidden="true" className="inline-block w-0.5 h-4 bg-[var(--zest-ink)] ml-0.5 align-middle" />
             </div>
 
             {/* Bottom Status / Benchmark Bar */}
-            <div className="mt-8 pt-4 border-t border-[var(--separator)] flex flex-wrap items-center justify-between gap-3 text-[12px] font-sans">
+            <div className="order-3 mt-6 sm:mt-8 pt-4 border-t border-[var(--separator)] flex flex-wrap items-center justify-between gap-3 text-[12px] font-sans">
               <div className="flex items-center gap-2">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[var(--teal)]" />
                 <span className="text-apple-secondary">
                   Target App Focus: <strong className="text-apple-label">Retained (.nonactivatingPanel)</strong>
                 </span>
                 {lastPastedTime && (
-                  <span className="ml-2 px-2 py-0.5 rounded bg-[var(--teal-soft)] text-[var(--teal)] font-sans font-bold text-[11px] border border-[var(--teal-border)]">
+                  <span className="relative ml-1 px-2 py-0.5 rounded bg-[var(--zest-soft)] text-[var(--zest-ink)] font-sans font-bold text-[11px] border border-[var(--zest-border)]">
                     Pasted in {lastPastedTime}ms
+                    {pasteBurstKey > 0 && (
+                      <span key={pasteBurstKey} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '-18px', '--zest-ty': '-16px' } as React.CSSProperties} />
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '18px', '--zest-ty': '-15px' } as React.CSSProperties} />
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '24px', '--zest-ty': '2px' } as React.CSSProperties} />
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '-22px', '--zest-ty': '8px' } as React.CSSProperties} />
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '14px', '--zest-ty': '14px' } as React.CSSProperties} />
+                        <span className="zest-spark left-1/2 top-1/2" style={{ '--zest-tx': '0px', '--zest-ty': '-20px' } as React.CSSProperties} />
+                      </span>
+                    )}
                   </span>
                 )}
               </div>
@@ -766,42 +777,37 @@ export default function ZestSimulator() {
                 <button
                   type="button"
                   onClick={() => setHudOpen(true)}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-apple-tint text-white font-medium text-[12px] hover:bg-apple-tint-hover transition-colors shadow-apple-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[var(--zest-cta-surface)] hover:bg-[var(--zest-cta-hover)] text-white font-medium text-[12px] transition-colors shadow-apple-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)]"
                 >
                   <span>Summon Zest HUD</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-white/20 text-[10px]">⌘⇧V</kbd>
                 </button>
               ) : (
                 <span className="text-apple-tertiary text-[11px]">
-                  HUD active • Press Esc or click outside to dismiss
+                  HUD active / Press Esc to dismiss
                 </span>
               )}
             </div>
 
-            {/* FLOATING ZEST HUD (High-Contrast 1:1 SwiftUI Replica, 390px fixed width) */}
+            {/* FLOATING ZEST HUD (Flows above status bar on <sm to prevent overlap; floating overlay on sm+) */}
             {hudOpen && (
-              <div className="absolute left-3 right-3 top-5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 w-auto sm:w-[390px] z-30 transition-opacity duration-150">
+              <div className="order-2 relative mt-4 sm:mt-0 sm:absolute sm:left-1/2 sm:top-5 sm:-translate-x-1/2 w-full sm:w-[390px] z-30 transition-opacity duration-150">
                 <div
+                  style={{ boxShadow: 'inset 0 1px 0 var(--zest-hud-inset)' }}
                   className={`relative rounded-[14px] ${
                     isDark ? 'zest-hud-surface-dark' : 'zest-hud-surface-light'
-                  } border border-[#ff8a00]/35 shadow-[inset_0_1px_0_rgba(255,169,77,0.28)] shadow-apple-md backdrop-blur-2xl overflow-hidden flex flex-col min-h-[220px] max-h-[410px]`}
+                  } border border-[var(--zest-hud-border)] shadow-apple-md backdrop-blur-2xl overflow-hidden flex flex-col min-h-[220px] max-h-[410px] zest-hud-specular`}
                 >
-                  {/* Subtle Top Citrus Ambient Bloom */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-64 h-24 rounded-full bg-[#ff8a00]/[0.16] blur-2xl"
-                  />
-
                   {/* Molded Glass Search Bar */}
                   <div className="relative p-2.5 pb-2">
                     <div
-                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#ff6b00]/35 focus-within:border-[#ff6b00]/65 focus-within:ring-2 focus-within:ring-[#ff6b00]/15 transition-colors ${
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--zest-hud-border)] focus-within:border-[var(--zest-ink)] focus-within:ring-2 focus-within:ring-[var(--zest-hud-ring)] transition-colors ${
                         isDark ? 'bg-black/50' : 'bg-black/[0.05]'
                       }`}
                     >
                       <svg
                         aria-hidden="true"
-                        className="w-3.5 h-3.5 shrink-0 text-[#ff6b00]"
+                        className="w-3.5 h-3.5 shrink-0 text-[var(--zest-ink)]"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -842,9 +848,12 @@ export default function ZestSimulator() {
                       ) : (
                         <span
                           aria-hidden="true"
-                          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[5px] bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white text-[9px] font-bold tracking-wide shrink-0 font-sans"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[5px] bg-[var(--zest-cta-surface)] text-white text-[9px] font-bold tracking-wide shrink-0 font-sans"
                         >
-                          ⚡ ZEST
+                          <svg aria-hidden="true" className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                          </svg>
+                          <span>ZEST</span>
                         </span>
                       )}
                     </div>
@@ -871,13 +880,13 @@ export default function ZestSimulator() {
                           </span>
                         </div>
                         <span className={`font-sans text-[10px] ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-                          {previewItem.lineCount} lines • {previewItem.charCount} chars
+                          {previewItem.lineCount} lines / {previewItem.charCount} chars
                         </span>
                       </div>
 
                       {/* Monospace Code Preview Box */}
                       <div
-                        className={`flex-1 max-h-[170px] overflow-y-auto p-2.5 rounded-lg border border-[#ff8a00]/25 text-[11px] font-mono leading-relaxed whitespace-pre-wrap select-text ${
+                        className={`flex-1 max-h-[170px] overflow-y-auto p-2.5 rounded-lg border border-[var(--zest-hud-border)] text-[11px] font-mono leading-relaxed whitespace-pre-wrap select-text ${
                           isDark
                             ? 'bg-black/60 text-neutral-100'
                             : 'bg-black/[0.04] text-neutral-900'
@@ -891,7 +900,7 @@ export default function ZestSimulator() {
                         <button
                           type="button"
                           onClick={() => setPreviewItem(null)}
-                          className={`min-h-[36px] px-3 py-1.5 rounded-md text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                          className={`min-h-[36px] px-3 py-1.5 rounded-md text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                             isDark
                               ? 'text-neutral-300 hover:text-white bg-white/[0.08] hover:bg-white/[0.14]'
                               : 'text-neutral-700 hover:text-neutral-900 bg-black/[0.06] hover:bg-black/[0.10]'
@@ -907,7 +916,7 @@ export default function ZestSimulator() {
                               playThock();
                               setPreviewItem(null);
                             }}
-                            className={`min-h-[36px] px-3 py-1.5 rounded-md text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                            className={`min-h-[36px] px-3 py-1.5 rounded-md text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                               isDark
                                 ? 'text-neutral-200 bg-white/[0.10] hover:bg-white/[0.16]'
                                 : 'text-neutral-800 bg-black/[0.06] hover:bg-black/[0.10]'
@@ -918,7 +927,7 @@ export default function ZestSimulator() {
                           <button
                             type="button"
                             onClick={() => executePaste(previewItem.rawContent)}
-                            className="min-h-[36px] px-3.5 py-1.5 rounded-md text-[11px] font-semibold text-white bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] border border-white/30 shadow-apple-sm hover:brightness-105 transition-[filter] flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00]"
+                            className="min-h-[36px] px-3.5 py-1.5 rounded-md text-[11px] font-semibold text-white bg-[var(--zest-cta-surface)] hover:bg-[var(--zest-cta-hover)] shadow-apple-sm transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)]"
                           >
                             <span>Paste</span>
                             <span className="text-[10px] font-bold">↵</span>
@@ -938,7 +947,7 @@ export default function ZestSimulator() {
                             onClick={() => setSelectedCategory(cat)}
                             className={`min-h-[32px] px-2.5 py-1 rounded-full border transition-colors shrink-0 ${
                               selectedCategory === cat
-                                ? 'bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white border-white/40 font-semibold'
+                                ? 'bg-[var(--zest-cta-surface)] text-white border-transparent font-semibold'
                                 : isDark
                                 ? 'bg-white/[0.06] text-neutral-300 border-white/[0.10] hover:bg-white/[0.10]'
                                 : 'bg-black/[0.05] text-neutral-700 border-black/10 hover:bg-black/[0.08]'
@@ -964,7 +973,7 @@ export default function ZestSimulator() {
                             }}
                             className={`min-h-[34px] px-3 py-1.5 rounded-md border text-[11px] shrink-0 font-medium transition-colors ${
                               activeTransform?.id === action.id
-                                ? 'bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white border-white/40 shadow-apple-sm'
+                                ? 'bg-[var(--zest-cta-surface)] text-white border-transparent shadow-apple-sm'
                                 : isDark
                                 ? 'bg-white/[0.08] text-neutral-200 border-white/[0.12] hover:bg-white/[0.14]'
                                 : 'bg-black/[0.05] text-neutral-800 border-black/10 hover:bg-black/[0.08]'
@@ -977,7 +986,7 @@ export default function ZestSimulator() {
 
                       {/* Transformed Preview Box */}
                       <div
-                        className={`flex-1 max-h-[140px] overflow-y-auto p-2.5 rounded-lg border border-[#ff8a00]/25 text-[11px] font-mono leading-relaxed whitespace-pre-wrap select-text ${
+                        className={`flex-1 max-h-[140px] overflow-y-auto p-2.5 rounded-lg border border-[var(--zest-hud-border)] text-[11px] font-mono leading-relaxed whitespace-pre-wrap select-text ${
                           isDark
                             ? 'bg-black/60 text-neutral-100'
                             : 'bg-black/[0.04] text-neutral-900'
@@ -993,7 +1002,7 @@ export default function ZestSimulator() {
                           onClick={() => {
                             handleDeleteClip(transformItem.id);
                           }}
-                          className="min-w-[36px] min-h-[36px] rounded-md flex items-center justify-center bg-red-500/15 text-red-500 border border-red-500/30 hover:bg-red-500/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                          className="min-w-[36px] min-h-[36px] rounded-md flex items-center justify-center bg-[var(--zest-danger-soft)] text-[var(--zest-danger)] border border-[var(--zest-danger-border)] hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-danger)]"
                           title="Delete clip from history"
                           aria-label="Delete clip from history"
                         >
@@ -1021,7 +1030,7 @@ export default function ZestSimulator() {
                           <button
                             type="button"
                             onClick={() => executePaste(transformedPreview ?? transformItem.rawContent)}
-                            className="min-h-[36px] px-3.5 py-1.5 rounded-md text-[11px] font-semibold text-white bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] border border-white/30 shadow-apple-sm hover:brightness-105 transition-[filter] flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint"
+                            className="min-h-[36px] px-3.5 py-1.5 rounded-md text-[11px] font-semibold text-white bg-[var(--zest-cta-surface)] hover:bg-[var(--zest-cta-hover)] shadow-apple-sm transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)]"
                           >
                             <span>Paste</span>
                             <span className="text-[10px] font-bold">↵</span>
@@ -1048,7 +1057,7 @@ export default function ZestSimulator() {
                           {/* PINNED SECTION */}
                           {!searchQuery.trim() && pinnedList.length > 0 && (
                             <div className="mb-1">
-                              <div className="px-2 pt-1.5 pb-0.5 text-[9px] font-bold font-sans text-amber-600 dark:text-amber-400">
+                              <div className="px-2 pt-1.5 pb-0.5 text-[9px] font-bold font-sans text-[var(--zest-ink)]">
                                 Pinned
                               </div>
                               <div className="flex flex-col gap-0.5">
@@ -1059,9 +1068,14 @@ export default function ZestSimulator() {
                                       key={clip.id}
                                       onClick={() => executePaste(clip.rawContent)}
                                       onMouseEnter={() => setHighlightedIndex(idx)}
+                                      style={
+                                        isHighlighted
+                                          ? { background: 'var(--zest-hud-row-bg)', borderColor: 'var(--zest-hud-row-border)' }
+                                          : undefined
+                                      }
                                       className={`relative h-[34px] px-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors border select-none ${
                                         isHighlighted
-                                          ? 'bg-gradient-to-r from-[#ff6b00]/[0.16] to-[#f59e0b]/[0.06] border-[#ff6b00]/45 shadow-apple-sm'
+                                          ? 'shadow-apple-sm'
                                           : isDark
                                           ? 'bg-transparent border-transparent hover:bg-white/[0.06]'
                                           : 'bg-transparent border-transparent hover:bg-black/[0.04]'
@@ -1078,10 +1092,8 @@ export default function ZestSimulator() {
                                         <span
                                           className={`w-[22px] h-[18px] text-[9px] font-bold font-mono rounded-[4px] flex items-center justify-center shrink-0 border ${
                                             isHighlighted
-                                              ? 'bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white border-white/40 shadow-apple-sm'
-                                              : isDark
-                                              ? 'bg-orange-500/20 text-orange-400 border-orange-500/35'
-                                              : 'bg-orange-500/15 text-orange-700 border-orange-500/30'
+                                              ? 'bg-[var(--zest-cta-surface)] text-white border-transparent shadow-apple-sm'
+                                              : 'bg-[var(--zest-badge-bg)] text-[var(--zest-badge-text)] border-[var(--zest-badge-border)]'
                                           }`}
                                         >
                                           {clip.badge}
@@ -1089,7 +1101,7 @@ export default function ZestSimulator() {
 
                                         <svg
                                           aria-hidden="true"
-                                          className="w-3 h-3 text-orange-500 shrink-0 fill-current"
+                                          className="w-3 h-3 text-[var(--zest-ink)] shrink-0 fill-current"
                                           viewBox="0 0 24 24"
                                         >
                                           <path d="M16 9V4l1 0V2H7v2l1 0v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z" />
@@ -1125,7 +1137,7 @@ export default function ZestSimulator() {
                                           <button
                                             type="button"
                                             onClick={() => handleTogglePin(clip.id)}
-                                            className="w-5 h-5 rounded flex items-center justify-center text-orange-500 hover:bg-black/10 dark:hover:bg-white/[0.14]"
+                                            className="w-5 h-5 rounded flex items-center justify-center text-[var(--zest-ink)] hover:bg-black/10 dark:hover:bg-white/[0.14]"
                                             title="Unpin snippet"
                                             aria-label="Unpin snippet"
                                           >
@@ -1154,7 +1166,7 @@ export default function ZestSimulator() {
                                               setActiveTransform(null);
                                               setTransformedPreview(null);
                                             }}
-                                            className="w-5 h-5 rounded flex items-center justify-center text-[#ff6b00] hover:bg-black/10 dark:hover:bg-white/[0.14]"
+                                            className="w-5 h-5 rounded flex items-center justify-center text-[var(--zest-ink)] hover:bg-black/10 dark:hover:bg-white/[0.14]"
                                             title="Transform Deck (Tab)"
                                             aria-label="Transform Deck"
                                           >
@@ -1170,7 +1182,7 @@ export default function ZestSimulator() {
                                           <button
                                             type="button"
                                             onClick={() => handleDeleteClip(clip.id)}
-                                            className="w-5 h-5 rounded flex items-center justify-center text-red-500 hover:bg-red-500/15"
+                                            className="w-5 h-5 rounded flex items-center justify-center text-[var(--zest-danger)] hover:bg-[var(--zest-danger-soft)]"
                                             title="Delete clip"
                                             aria-label="Delete clip"
                                           >
@@ -1216,9 +1228,14 @@ export default function ZestSimulator() {
                                     key={clip.id}
                                     onClick={() => executePaste(clip.rawContent)}
                                     onMouseEnter={() => setHighlightedIndex(globalIdx)}
+                                    style={
+                                      isHighlighted
+                                        ? { background: 'var(--zest-hud-row-bg)', borderColor: 'var(--zest-hud-row-border)' }
+                                        : undefined
+                                    }
                                     className={`relative h-[34px] px-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors border select-none ${
                                       isHighlighted
-                                        ? 'bg-gradient-to-r from-[#ff6b00]/[0.16] to-[#f59e0b]/[0.06] border-[#ff6b00]/45 shadow-apple-sm'
+                                        ? 'shadow-apple-sm'
                                         : isDark
                                         ? 'bg-transparent border-transparent hover:bg-white/[0.06]'
                                         : 'bg-transparent border-transparent hover:bg-black/[0.04]'
@@ -1235,7 +1252,7 @@ export default function ZestSimulator() {
                                       <span
                                         className={`w-[18px] h-[18px] text-[11px] font-bold font-mono rounded-[4px] flex items-center justify-center shrink-0 border ${
                                           isHighlighted
-                                            ? 'bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white border-white/40 shadow-apple-sm'
+                                            ? 'bg-[var(--zest-cta-surface)] text-white border-transparent shadow-apple-sm'
                                             : isDark
                                             ? 'bg-white/[0.10] text-neutral-200 border-white/[0.12]'
                                             : 'bg-black/[0.07] text-neutral-700 border-black/10'
@@ -1275,7 +1292,7 @@ export default function ZestSimulator() {
                                           type="button"
                                           onClick={() => handleTogglePin(clip.id)}
                                           className={`w-5 h-5 rounded flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/[0.14] ${
-                                            isDark ? 'text-neutral-300 hover:text-orange-400' : 'text-neutral-700 hover:text-orange-600'
+                                            isDark ? 'text-neutral-300 hover:text-[var(--zest-ink)]' : 'text-neutral-700 hover:text-[var(--zest-ink)]'
                                           }`}
                                           title="Pin snippet permanently (⌥)"
                                           aria-label="Pin snippet"
@@ -1305,7 +1322,7 @@ export default function ZestSimulator() {
                                             setActiveTransform(null);
                                             setTransformedPreview(null);
                                           }}
-                                          className="w-5 h-5 rounded flex items-center justify-center text-[#ff6b00] hover:bg-black/10 dark:hover:bg-white/[0.14]"
+                                          className="w-5 h-5 rounded flex items-center justify-center text-[var(--zest-ink)] hover:bg-black/10 dark:hover:bg-white/[0.14]"
                                           title="Transform Deck (Tab)"
                                           aria-label="Transform Deck"
                                         >
@@ -1321,7 +1338,7 @@ export default function ZestSimulator() {
                                         <button
                                           type="button"
                                           onClick={() => handleDeleteClip(clip.id)}
-                                          className="w-5 h-5 rounded flex items-center justify-center text-red-500 hover:bg-red-500/15"
+                                          className="w-5 h-5 rounded flex items-center justify-center text-[var(--zest-danger)] hover:bg-[var(--zest-danger-soft)]"
                                           title="Delete clip"
                                           aria-label="Delete clip"
                                         >
@@ -1382,10 +1399,10 @@ export default function ZestSimulator() {
                           setPreviewItem(null);
                           resetTransform();
                         }}
-                        className={`flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-full font-semibold text-[11px] transition-colors border whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                        className={`flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-full font-semibold text-[11px] transition-colors border whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                           isDark
-                            ? 'bg-white/[0.10] hover:bg-[#ff6b00]/15 text-neutral-200 border-white/[0.14] hover:border-[#ff6b00]/45'
-                            : 'bg-black/[0.06] hover:bg-[#ff6b00]/15 text-neutral-800 border-black/10 hover:border-[#ff6b00]/45'
+                            ? 'bg-white/[0.10] hover:bg-[var(--zest-soft)] text-neutral-200 border-white/[0.14] hover:border-[var(--zest-border)]'
+                            : 'bg-black/[0.06] hover:bg-[var(--zest-soft)] text-neutral-800 border-black/10 hover:border-[var(--zest-border)]'
                         }`}
                       >
                         <svg aria-hidden="true" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -1399,12 +1416,12 @@ export default function ZestSimulator() {
                           <span className="hidden sm:inline">Tap 1-9, 0 to paste directly</span>
                           <span className="sm:hidden font-medium">1-9, 0 to paste</span>
                         </span>
-                        <span className="opacity-40 select-none">•</span>
+                        <span className="opacity-40 select-none" aria-hidden="true">/</span>
                         <button
                           type="button"
                           onClick={() => setClips([])}
                           className={`min-h-[30px] px-1 inline-flex items-center transition-colors whitespace-nowrap shrink-0 ${
-                            isDark ? 'text-neutral-400 hover:text-red-400' : 'text-neutral-600 hover:text-red-600'
+                            isDark ? 'text-neutral-400 hover:text-[var(--zest-danger)]' : 'text-neutral-600 hover:text-[var(--zest-danger)]'
                           }`}
                         >
                           Clear
@@ -1425,7 +1442,7 @@ export default function ZestSimulator() {
                             return 'auto';
                           });
                         }}
-                        className="w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border border-[#ff6b00]/35 bg-[#ff6b00]/10 text-[#ff6b00] hover:bg-[#ff6b00]/20 hover:border-[#ff6b00]/60 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00]"
+                        className="w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border border-[var(--zest-border)] bg-[var(--zest-soft)] text-[var(--zest-ink)] hover:opacity-90 transition-opacity shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)]"
                         title={`Theme: ${hudThemeMode === 'auto' ? 'Auto (System)' : hudThemeMode === 'dark' ? 'Dark' : 'Light'} (Click to cycle)`}
                         aria-label="Toggle HUD Theme"
                       >
@@ -1438,10 +1455,10 @@ export default function ZestSimulator() {
                       <button
                         type="button"
                         onClick={handleTriggerOCR}
-                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                           isDark
-                            ? 'bg-white/[0.08] hover:bg-[#ff6b00]/15 border-white/[0.14] hover:border-[#ff6b00]/50 text-neutral-300 hover:text-[#ff6b00]'
-                            : 'bg-black/[0.06] hover:bg-[#ff6b00]/15 border-black/10 hover:border-[#ff6b00]/50 text-neutral-700 hover:text-[#ea580c]'
+                            ? 'bg-white/[0.08] hover:bg-[var(--zest-soft)] border-white/[0.14] hover:border-[var(--zest-border)] text-neutral-300 hover:text-[var(--zest-ink)]'
+                            : 'bg-black/[0.06] hover:bg-[var(--zest-soft)] border-black/10 hover:border-[var(--zest-border)] text-neutral-700 hover:text-[var(--zest-ink)]'
                         }`}
                         title="Capture Screen Text (Vision OCR)"
                         aria-label="Capture Screen Text"
@@ -1456,10 +1473,10 @@ export default function ZestSimulator() {
                       <button
                         type="button"
                         onClick={() => setShowGuideModal(true)}
-                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                           isDark
-                            ? 'bg-white/[0.08] hover:bg-[#ff6b00]/15 border-white/[0.14] hover:border-[#ff6b00]/50 text-neutral-300 hover:text-[#ff6b00]'
-                            : 'bg-black/[0.06] hover:bg-[#ff6b00]/15 border-black/10 hover:border-[#ff6b00]/50 text-neutral-700 hover:text-[#ea580c]'
+                            ? 'bg-white/[0.08] hover:bg-[var(--zest-soft)] border-white/[0.14] hover:border-[var(--zest-border)] text-neutral-300 hover:text-[var(--zest-ink)]'
+                            : 'bg-black/[0.06] hover:bg-[var(--zest-soft)] border-black/10 hover:border-[var(--zest-border)] text-neutral-700 hover:text-[var(--zest-ink)]'
                         }`}
                         title="Keyboard Shortcuts & Guide"
                         aria-label="Keyboard Shortcuts and Guide"
@@ -1476,10 +1493,10 @@ export default function ZestSimulator() {
                           setShowPrefToast(true);
                           setTimeout(() => setShowPrefToast(false), 2500);
                         }}
-                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                           isDark
-                            ? 'bg-white/[0.08] hover:bg-[#ff6b00]/15 border-white/[0.14] hover:border-[#ff6b00]/50 text-neutral-300 hover:text-[#ff6b00]'
-                            : 'bg-black/[0.06] hover:bg-[#ff6b00]/15 border-black/10 hover:border-[#ff6b00]/50 text-neutral-700 hover:text-[#ea580c]'
+                            ? 'bg-white/[0.08] hover:bg-[var(--zest-soft)] border-white/[0.14] hover:border-[var(--zest-border)] text-neutral-300 hover:text-[var(--zest-ink)]'
+                            : 'bg-black/[0.06] hover:bg-[var(--zest-soft)] border-black/10 hover:border-[var(--zest-border)] text-neutral-700 hover:text-[var(--zest-ink)]'
                         }`}
                         title="Open Preferences (⌘,)"
                         aria-label="Open Preferences"
@@ -1493,10 +1510,10 @@ export default function ZestSimulator() {
                       <button
                         type="button"
                         onClick={() => setHudOpen(false)}
-                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] ${
+                        className={`w-[22px] h-[22px] relative before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)] ${
                           isDark
-                            ? 'bg-white/[0.08] hover:bg-white/[0.16] border-white/[0.14] text-neutral-300 hover:text-red-400'
-                            : 'bg-black/[0.06] hover:bg-black/[0.12] border-black/10 text-neutral-700 hover:text-red-600'
+                            ? 'bg-white/[0.08] hover:bg-white/[0.16] border-white/[0.14] text-neutral-300 hover:text-[var(--zest-danger)]'
+                            : 'bg-black/[0.06] hover:bg-black/[0.12] border-black/10 text-neutral-700 hover:text-[var(--zest-danger)]'
                         }`}
                         title="Dismiss HUD (Esc)"
                         aria-label="Dismiss HUD"
@@ -1544,7 +1561,7 @@ export default function ZestSimulator() {
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold text-[13px]">
+                      <div className="w-7 h-7 rounded-lg bg-[var(--zest-soft)] text-[var(--zest-ink)] border border-[var(--zest-border)] flex items-center justify-center font-bold text-[13px]">
                         ⌘
                       </div>
                       <div>
@@ -1574,7 +1591,7 @@ export default function ZestSimulator() {
                   <div className="space-y-4 text-[12px]">
                     {/* Section 1 */}
                     <div>
-                      <div className="font-semibold text-amber-500 text-[11px] mb-2">
+                      <div className="font-semibold text-[var(--zest-ink)] text-[11px] mb-2">
                         1-Tap Fast Pasting
                       </div>
                       <div className="space-y-1.5">
@@ -1633,7 +1650,7 @@ export default function ZestSimulator() {
 
                     {/* Section 2 */}
                     <div>
-                      <div className="font-semibold text-[#ff6b00] text-[11px] mb-2">
+                      <div className="font-semibold text-[var(--zest-ink)] text-[11px] mb-2">
                         Quick Look & Navigation
                       </div>
                       <div className="space-y-1.5">
@@ -1685,7 +1702,7 @@ export default function ZestSimulator() {
                     <button
                       type="button"
                       onClick={() => setShowGuideModal(false)}
-                      className="min-h-[44px] px-5 py-2 rounded-xl bg-gradient-to-b from-[var(--zest-amber-from)] to-[var(--zest-amber-to)] text-white font-semibold text-[13px] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00]"
+                      className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--zest-cta-surface)] hover:bg-[var(--zest-cta-hover)] text-white font-semibold text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zest-ink)]"
                     >
                       Done
                     </button>

@@ -8,7 +8,7 @@ export default function ZestPromoVideo() {
       <div className="flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
-            <span className="inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full bg-[var(--teal-soft)] border border-[var(--teal-border)] text-[11px] font-semibold text-[var(--teal)]">
+            <span className="inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full bg-[var(--zest-soft)] border border-[var(--zest-border)] text-[11px] font-semibold text-[var(--zest-ink)]">
               25s Walkthrough
             </span>
             <h2
@@ -23,10 +23,11 @@ export default function ZestPromoVideo() {
           </p>
         </div>
 
-        <div className="w-full rounded-2xl overflow-hidden border border-[var(--separator)] bg-black shadow-apple-md">
+        <div className="w-full rounded-2xl overflow-hidden border border-[var(--zest-hud-border)] bg-black shadow-apple-md">
           <video
             className="w-full aspect-video block bg-black"
             src="/assets/videos/zest-promo.mp4"
+            poster="/assets/videos/zest-promo-poster.jpg"
             controls
             playsInline
             preload="metadata"
