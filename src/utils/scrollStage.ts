@@ -14,6 +14,15 @@ const loop = () => {
   raf = requestAnimationFrame(loop);
 };
 
+function subscribe(frame: () => void): () => void {
+  subscribers.add(frame);
+  if (subscribers.size === 1) raf = requestAnimationFrame(loop);
+  return () => {
+    subscribers.delete(frame);
+    if (subscribers.size === 0) cancelAnimationFrame(raf);
+  };
+}
+
 export const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
 /**
@@ -34,10 +43,24 @@ export function drive(section: HTMLElement, render: (p: number, enter: number) =
     last = p + enter;
     render(p, enter);
   };
-  subscribers.add(frame);
-  if (subscribers.size === 1) raf = requestAnimationFrame(loop);
-  return () => {
-    subscribers.delete(frame);
-    if (subscribers.size === 0) cancelAnimationFrame(raf);
+  return subscribe(frame);
+}
+
+/**
+ * Calls render(t) for an ordinary (unpinned) element while it is on screen. t is 0 when the
+ * element's top reaches the anchor line (a fraction of the viewport height) and 1 when its
+ * bottom does. Returns an unsubscribe function.
+ */
+export function track(el: HTMLElement, render: (t: number) => void, anchor = 0.7): () => void {
+  let last = -1;
+  const frame = () => {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (rect.bottom < 0 || rect.top > vh) return;
+    const t = clamp((vh * anchor - rect.top) / Math.max(1, rect.height));
+    if (Math.abs(t - last) < 0.00005) return;
+    last = t;
+    render(t);
   };
+  return subscribe(frame);
 }

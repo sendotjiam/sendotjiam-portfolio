@@ -1,8 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { experiences, ExperienceItem } from '@/data/experiences';
+import { track } from '@/utils/scrollStage';
+
+// Vertical centre of a row's company logo, where the career line's node sits (py-7 + half of 40px).
+const NODE_Y = 48;
 
 // Helper to format bold markdown syntax (**text**) with clean Cobalt Blue highlight spans
 function renderHighlightedText(text: string) {
@@ -26,7 +30,13 @@ function ExperienceRow({ exp, isCurrent }: { exp: ExperienceItem; isCurrent: boo
   const [lead, ...more] = exp.desc;
 
   return (
-    <li data-reveal className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-3 lg:gap-10 py-7 border-t border-[var(--separator)]">
+    <li data-reveal data-career-row className="relative grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-3 lg:gap-10 py-7 border-t border-[var(--separator)]">
+      {/* Node on the career line; fills when the line reaches it */}
+      <span
+        data-career-node
+        aria-hidden="true"
+        className="hidden lg:block absolute left-[220px] top-[48px] h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--separator-opaque)] bg-apple-bg transition-colors duration-200 data-[reached=true]:border-apple-label data-[reached=true]:bg-apple-label"
+      />
       <p className="text-[13px] font-medium text-apple-secondary tabular-nums lg:pt-2.5">
         {exp.date}
       </p>
@@ -97,6 +107,26 @@ function ExperienceRow({ exp, isCurrent }: { exp: ExperienceItem; isCurrent: boo
 }
 
 export default function Experience() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const riderRef = useRef<HTMLSpanElement>(null);
+
+  // The career line draws down the list as it scrolls through the viewport.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    return track(list, (t) => {
+      const tip = t * list.offsetHeight;
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${t})`;
+      if (riderRef.current) riderRef.current.style.transform = `translate3d(-50%, ${tip}px, 0)`;
+      list.querySelectorAll<HTMLElement>('[data-career-row]').forEach((row) => {
+        const reached = String(tip >= row.offsetTop + NODE_Y);
+        const node = row.querySelector<HTMLElement>('[data-career-node]');
+        if (node && node.dataset.reached !== reached) node.dataset.reached = reached;
+      });
+    });
+  }, []);
+
   return (
     <section
       id="experience"
@@ -118,7 +148,22 @@ export default function Experience() {
       </div>
 
       {/* One row per role, newest first */}
-      <ol className="w-full border-b border-[var(--separator)]">
+      <ol ref={listRef} className="relative w-full border-b border-[var(--separator)]">
+        {/* Career line: a track, the drawn part, and a rider at its tip (desktop only) */}
+        <li aria-hidden="true" className="hidden lg:block absolute left-[220px] top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[var(--separator-opaque)]">
+          <span
+            ref={fillRef}
+            className="block h-full w-full origin-top bg-apple-label will-change-transform"
+            style={{ transform: 'scaleY(0)' }}
+          />
+        </li>
+        <li aria-hidden="true" className="hidden lg:block absolute left-[220px] top-0 z-10 h-0 w-0">
+          <span
+            ref={riderRef}
+            className="block h-[9px] w-[9px] -mt-[4.5px] rounded-full bg-apple-tint will-change-transform"
+            style={{ transform: 'translate3d(-50%, 0, 0)' }}
+          />
+        </li>
         {experiences.map((exp, index) => (
           <ExperienceRow key={`${exp.company}-${exp.date}`} exp={exp} isCurrent={index === 0} />
         ))}
