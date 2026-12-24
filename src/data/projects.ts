@@ -11,6 +11,8 @@ export interface ProjectItem {
   logo?: string;
   link?: string;
   detailUrl?: string;
+  /** App Store screenshot shown in the home page work stage (9:16). */
+  screenshot?: string;
   stars?: string;
 }
 
@@ -27,6 +29,7 @@ export const projects: ProjectItem[] = [
     tech: ['Swift', 'UIKit', 'RxSwift', 'VIPER', 'TCP Socket', 'Modularization', 'Unit Testing', 'UI Testing', 'Agentic Development', 'Oncall Investigation'],
     logo: '/assets/company-logo/grab-logo.jpeg',
     link: 'https://apps.apple.com/us/app/grab-driver-app-for-partners/id1257641454',
+    screenshot: '/assets/work/grab-driver.jpg',
   },
   {
     id: 'tokopedia-ios',
@@ -40,6 +43,7 @@ export const projects: ProjectItem[] = [
     tech: ['Swift', 'UIKit', 'The Composable Architecture (TCA)', 'Combine', 'RxSwift', 'GraphQL'],
     logo: '/assets/project-logo/tokopedia-logo.jpeg',
     link: 'https://apps.apple.com/id/app/tokopedia/id1001394201',
+    screenshot: '/assets/work/tokopedia.jpg',
   },
   {
     id: 'ovo-fintech',
@@ -52,7 +56,8 @@ export const projects: ProjectItem[] = [
     desc: 'Leading Indonesian fintech app for cashless transactions and bill payments. Engineered high-security payment funnels, biometric authentication, and modular payment SDK integrations.',
     tech: ['Swift', 'UIKit', 'ReactiveKit', 'MVVM', 'REST API'],
     logo: '/assets/project-logo/ovo-logo.jpeg',
-    link: 'https://apps.apple.com/id/app/ovo/id1047926101',
+    link: 'https://apps.apple.com/id/app/ovo/id1142114207',
+    screenshot: '/assets/work/ovo.jpg',
   },
   {
     id: 'ios-agent-skills',

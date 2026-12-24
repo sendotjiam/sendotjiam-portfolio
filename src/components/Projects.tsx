@@ -8,7 +8,7 @@ import { projects, ProjectItem } from '@/data/projects';
 type ProjectTrack = 'all' | 'company' | 'personal';
 
 export default function Projects() {
-  const [activeTrack, setActiveTrack] = useState<ProjectTrack>('all');
+  const [activeTrack, setActiveTrack] = useState<ProjectTrack>('personal'); // company apps lead in WorkStage above
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
