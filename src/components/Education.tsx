@@ -5,7 +5,7 @@ export default function Education() {
   return (
     <section id="education" className="w-full py-9 lg:py-[60px] flex flex-col scroll-mt-16">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-10 lg:mb-14">
+      <div data-reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-10 lg:mb-14">
         <div>
           <h2 className="text-[13px] font-semibold text-apple-secondary">
             Background
@@ -24,6 +24,7 @@ export default function Education() {
         {education.map((item) => (
           <li
             key={item.id}
+            data-reveal
             className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-3 lg:gap-10 py-7 border-t border-[var(--separator)]"
           >
             <p className="text-[13px] font-medium text-apple-secondary tabular-nums lg:pt-2.5">
