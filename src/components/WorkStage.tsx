@@ -83,7 +83,7 @@ export default function WorkStage() {
       id="work"
       data-work-stage
       aria-labelledby="work-heading"
-      className="relative w-full border-t border-[var(--separator)]"
+      className="relative w-full"
       style={{ height: `${WORK.length * 120}svh` }}
     >
       <noscript>
