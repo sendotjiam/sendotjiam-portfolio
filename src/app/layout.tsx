@@ -9,10 +9,6 @@ export const metadata: Metadata = {
   title: 'Sendo Tjiamis: iOS & AI Application Engineer',
   description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab. Ex-ByteDance (TikTok) & Tokopedia.',
   keywords: ['iOS Engineer', 'AI Application Engineer', 'Applied AI', 'Agentic Workflows', 'Swift', 'SwiftUI', 'UIKit', 'Mobile Developer', 'Grab', 'ByteDance', 'TikTok', 'Tokopedia', 'Sendo Tjiamis'],
-  icons: {
-    icon: '/assets/favicon.png',
-    apple: '/assets/favicon.png',
-  },
   openGraph: {
     title: 'Sendo Tjiamis: iOS & AI Application Engineer',
     description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab.',
