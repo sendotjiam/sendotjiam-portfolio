@@ -11,13 +11,13 @@ import ZestDownload from '@/components/zest/ZestDownload';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Zest for macOS: Sub-millisecond 1-Tap Clipboard HUD',
+  title: 'Zest for macOS: 1-Tap Clipboard HUD',
   description:
     'Stop wrestling with 3-step search dialogs. Press ⌘ + ⇧ + V, tap a single digit (1–9, 0), and it\'s pasted straight into your code. Built with Swift 6 and zero telemetry.',
   openGraph: {
-    title: 'Zest for macOS: Sub-millisecond 1-Tap Clipboard HUD',
+    title: 'Zest for macOS: 1-Tap Clipboard HUD',
     description:
-      'The sub-millisecond, 1-tap clipboard HUD for macOS developers. Built with Swift 6, zero telemetry, and instant numeric keyboard shortcuts.',
+      'A 1-tap clipboard HUD for macOS developers. Built with Swift 6, no telemetry, and number keys for pasting recent items.',
     url: 'https://sendotjiam.me/zest',
     siteName: 'Sendo Tjiamis Portfolio',
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zest for macOS: Sub-millisecond 1-Tap Clipboard HUD',
+    title: 'Zest for macOS: 1-Tap Clipboard HUD',
     description:
       'Stop wrestling with 3-step search dialogs. Press ⌘ + ⇧ + V, tap a single digit (1–9, 0), and it\'s pasted.',
     images: ['/assets/project-logo/zest-logo.png'],
