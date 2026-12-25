@@ -38,10 +38,10 @@ export const projects: ProjectItem[] = [
   {
     id: 'tokopedia-ios',
     title: 'Tokopedia & TikTok Seller',
-    category: 'E-Commerce',
+    category: 'Marketplace',
     track: 'company',
     companyName: 'ByteDance (Tokopedia)',
-    badge: 'Top Grossing',
+    badge: 'E-Commerce',
     badgeType: 'default',
     desc: 'Built the service that links TikTok accounts to Tokopedia, and rebuilt login and sign-up with a senior engineer. Designed Server-Driven UI for the Account page and moved several shared components from Texture to UIKit and SwiftUI.',
     tech: ['Swift', 'UIKit', 'The Composable Architecture (TCA)', 'Combine', 'RxSwift', 'GraphQL'],
