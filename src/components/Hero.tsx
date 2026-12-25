@@ -420,7 +420,7 @@ export default function Hero() {
                 </svg>
               </a>
               <a
-                href="https://linkedin.com/in/sendo-tjiamis"
+                href="https://www.linkedin.com/in/sendo-tjiam"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"

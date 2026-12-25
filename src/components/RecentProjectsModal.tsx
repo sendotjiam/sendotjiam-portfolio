@@ -22,7 +22,7 @@ export default function RecentProjectsModal({ isOpen, onClose }: RecentProjectsM
 
   // Filter indie/personal projects and prioritize interactive showcases
   const indieProjects: ProjectItem[] = projects
-    .filter((p) => p.track === 'personal')
+    .filter((p) => p.track === 'personal' && !p.compact)
     .sort((a, b) => (b.detailUrl ? 1 : 0) - (a.detailUrl ? 1 : 0));
 
   // Lock body scroll and listen for Escape key

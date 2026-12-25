@@ -14,6 +14,10 @@ export interface ProjectItem {
   /** App Store screenshot shown in the home page work stage (9:16). */
   screenshot?: string;
   stars?: string;
+  /** Shown as a row in "More personal projects" instead of a card. */
+  compact?: boolean;
+  /** Short plain label for a compact row. */
+  status?: string;
 }
 
 export const projects: ProjectItem[] = [
@@ -97,5 +101,45 @@ export const projects: ProjectItem[] = [
     tech: ['Swift', 'SwiftUI', 'UIKit', 'Coordinator Pattern', 'MVVM', 'Combine', 'Modular SPM'],
     logo: '/assets/project-logo/wikibus-logo.png',
     link: 'https://id.linkedin.com/posts/sendo-tjiamis-a03a73192_wiki-bus-activity-7071854626613952512-VNfx',
+  },
+  {
+    id: 'watchout',
+    title: 'Watchout',
+    category: 'Developer Utility',
+    track: 'personal',
+    compact: true,
+    desc: 'Local dashboard that reads the logs of Claude Code, Codex and Antigravity, and shows token use, context size and tool calls.',
+    tech: ['Python', 'JavaScript'],
+    link: 'https://github.com/sendotjiam/watchout',
+    status: 'Open source on GitHub',
+  },
+  {
+    id: 'friday',
+    title: 'Friday',
+    category: 'Applied AI & Tooling',
+    track: 'personal',
+    compact: true,
+    desc: 'Local advisor for AI coding agents. It asks before destructive commands, checks plans and finds related notes from past work.',
+    tech: ['Python', 'MCP', 'Swift'],
+  },
+  {
+    id: 'eduai',
+    title: 'EduAI Tutor',
+    category: 'Education',
+    track: 'personal',
+    compact: true,
+    desc: 'AI tutor for primary school English in Singapore. I built the Flutter frontend.',
+    tech: ['Flutter', 'Dart'],
+    logo: '/assets/project-logo/eduai-logo.jpeg',
+    status: 'Team project',
+  },
+  {
+    id: 'baik-digital',
+    title: 'Baik Digital',
+    category: 'Web Dashboard',
+    track: 'personal',
+    compact: true,
+    desc: 'Marketing dashboard for a digital agency, connected to Meta Ads, TikTok Ads and TikTok Shop.',
+    tech: ['TypeScript', 'Next.js', 'Express', 'PostgreSQL', 'Prisma'],
   },
 ];

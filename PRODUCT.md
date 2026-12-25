@@ -31,14 +31,15 @@ An iOS engineer's portfolio that feels like a first-party Apple experience: quie
 - **Status:** Unified Projects section.
 - **Rules:**
   - Company apps (Grab Driver, Tokopedia, OVO) and finished indie tools (Zest, iOS Agent Skills) remain integrated in the main showcase.
-  - **Zero-Noise Policy for WIP:** Personal projects in development (WikiTransport, Friday / PowerBrain, PatrickIsLearning, Domino) remain completely hidden until their MVP and dedicated showcase pages are complete.
+  - **Zero-Noise Policy for WIP:** Personal projects in development (WikiTransport, PowerBrain, PatrickIsLearning, Domino) remain completely hidden until their MVP and dedicated showcase pages are complete.
+  - **More personal projects:** Projects without a showcase page (Watchout, Friday, EduAI Tutor, Baik Digital) appear as short rows below the cards, not as cards. A row is a link only when the project has a public page.
   - Finished products feature dedicated landing routes (e.g., [`/zest`](/zest) with interactive macOS simulator, [`/ios-agent-skills`](/ios-agent-skills) with interactive auditor testbed).
 
 ### Phase 2: Split Transition (Active)
 - **Status:** Interactive Track Segmented Filter (All Work • Company Systems • Indie Studio & Tools).
 - **Architecture:** 
   1. **Enterprise Track Record / Production Systems (3):** Grab Driver iOS, Tokopedia & TikTok Seller, OVO Digital Wallet — focusing on scale (millions of users), high-throughput payments, socket resilience, and team leadership.
-  2. **Indie Studio & Tools (4):** Zest for macOS, iOS Agent Skills, WikiBus Singapore, EduAI Tutor — focusing on autonomous 0-to-1 craft, Swift 6 Concurrency, developer tooling, and agentic harnesses.
+  2. **Indie Studio & Tools (7):** Zest for macOS, iOS Agent Skills and WikiBus Singapore as cards; Watchout, Friday, EduAI Tutor and Baik Digital as rows — focusing on autonomous 0-to-1 craft, Swift 6 Concurrency, developer tooling, and agentic harnesses.
 - **Route Convention:** Dedicated showcase slugs ([`/zest`](/zest), [`/ios-agent-skills`](/ios-agent-skills)) featuring interactive live browser simulators and technical specs.
 - **Showcase Page Specification:** Follow the proven blueprint established in `src/components/zest/`:
   - **Hero:** Value proposition, one-line punchline, and platform badges.
