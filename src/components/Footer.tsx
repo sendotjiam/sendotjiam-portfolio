@@ -74,7 +74,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/sendo-tjiamis-a03a73192"
+            href="https://www.linkedin.com/in/sendo-tjiam"
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[36px] py-1.5 px-1 text-apple-secondary hover:text-apple-label active:opacity-70 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint rounded-lg"
