@@ -20,10 +20,12 @@ export default function Projects() {
   const scrollLeftRef = useRef(0);
   const movedDistanceRef = useRef(0);
 
-  const filteredProjects: ProjectItem[] =
+  const trackProjects: ProjectItem[] =
     activeTrack === 'all'
       ? projects
       : projects.filter((p) => p.track === activeTrack);
+  const filteredProjects = trackProjects.filter((p) => !p.compact);
+  const compactProjects = trackProjects.filter((p) => p.compact);
 
   // Update scroll navigation arrow states and active slide index
   const updateScrollState = useCallback(() => {
@@ -554,6 +556,49 @@ export default function Projects() {
               </Link>
             );
           })}
+        </div>
+      )}
+
+      {compactProjects.length > 0 && (
+        <div className="mt-10">
+          <h4 className="text-[17px] font-bold text-apple-label mb-2">More personal projects</h4>
+          <ul className="border-b border-[var(--separator)]">
+            {compactProjects.map((proj) => {
+              const rowClass = 'grid grid-cols-1 sm:grid-cols-[11.5rem_minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 py-4 min-h-[44px] sm:items-center';
+              const row = (
+                <>
+                  <span className="flex items-center gap-3">
+                    <span aria-hidden="true" className="w-9 h-9 rounded-[22%] overflow-hidden bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 shrink-0 flex items-center justify-center text-[15px] font-bold text-apple-secondary">
+                      {proj.logo ? (
+                        <Image src={proj.logo} alt="" width={36} height={36} className="w-full h-full object-cover" />
+                      ) : (
+                        proj.title.charAt(0)
+                      )}
+                    </span>
+                    <span className={`text-[15px] font-semibold text-apple-label ${proj.link ? 'group-hover:underline underline-offset-4' : ''}`}>{proj.title}</span>
+                  </span>
+                  <span className="text-[14px] text-apple-secondary leading-relaxed">{proj.desc}</span>
+                  {proj.status && (
+                    <span className="text-[13px] text-apple-secondary inline-flex items-center gap-1.5">
+                      {proj.status}
+                      {proj.link && (
+                        <svg aria-hidden="true" className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+                      )}
+                    </span>
+                  )}
+                </>
+              );
+              return (
+                <li key={proj.id} className="border-t border-[var(--separator)]">
+                  {proj.link ? (
+                    <a href={proj.link} target="_blank" rel="noopener noreferrer" className={`group ${rowClass}`}>{row}</a>
+                  ) : (
+                    <div className={rowClass}>{row}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </section>
