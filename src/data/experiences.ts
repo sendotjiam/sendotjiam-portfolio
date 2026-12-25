@@ -20,7 +20,7 @@ export const experiences: ExperienceItem[] = [
       "Built and shipped **user-facing features** for the **Grab Driver iOS app**, delivering highly performant and polished experiences to **millions of users** across Southeast Asia.",
       "Took **clear ownership** of the **\"In Transit\" flow** (spanning from job acceptance until after the job is completed), iterating quickly based on user feedback to remove friction and improve the **daily driver experience**.",
       "Demonstrated **good team communication and collaboration skills** across **Product, Design, and Backend teams** to align on product hypotheses, explicitly making technical tradeoffs to maintain a **bias toward shipping and learning**.",
-      "Collaborated with the team to build the **Grab AI Harness Engineering plugin** from scratch, and keep contributing to it and its **Knowledge Base**, accelerating team onboarding and productivity.",
+      "Created the **iOS part of the Grab AI Harness plugin**, extending a tool started by a backend engineer. Built several skills for it and keep its **Knowledge Base** up to date.",
       "Leveraged the Grab AI Harness to drive **end-to-end feature development**, taking full ownership from **initial product specifications to final Merge Requests**."
     ],
     tech: [
@@ -47,10 +47,10 @@ export const experiences: ExperienceItem[] = [
     desc: [
       "Shipped high-impact user-facing features for the TikTok Seller Center iOS app in **Swift** and **SwiftUI**, driving merchant **activation and engagement** during the massive migration from Tokopedia.",
       "Built a reusable TikTok Buyer & Seller Binding service by integrating the **TikTok Open Auth SDK**, laying the foundation for Tokopedia and TikTok Shop integration.",
-      "Revamped login and registration architecture to eliminate UI jank, creating a **streamlined onboarding flow** that increased user activation.",
+      "Rebuilt the **login and sign-up screens** with fewer steps, working with a senior iOS engineer. Set up the **A/B test** and event tracking, and the new flow became the default for all users.",
       "Implemented mandatory KYC flow for new sellers using the GoTo Group KYC SDK, improving overall seller quality and compliance.",
       "Leveraged **data literacy** and product sense to build personalized shopping preference features, utilizing **metrics and dashboards** to validate improvements in user retention.",
-      "Spearheaded the migration of global UI components from Texture to **UIKit** and **SwiftUI**, adopting modern app architecture and **concurrency patterns** to drastically improve performance and debug **complex code bases**."
+      "Moved several shared UI components from Texture, which is no longer actively developed, to **UIKit** and **SwiftUI**."
     ],
     tech: [
       "Swift",

@@ -42,7 +42,7 @@ export default function ZestHero() {
                 Zest for macOS
               </h1>
               <p className="text-[17px] sm:text-xl text-[var(--zest-ink)] font-semibold tracking-tight text-balance">
-                Sub-millisecond, 1-tap clipboard HUD for developers.
+                1-tap clipboard HUD for developers.
               </p>
             </div>
           </div>

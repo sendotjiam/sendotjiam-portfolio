@@ -450,7 +450,7 @@ function ProjectCard({ project, className = '', onClick }: ProjectCardProps) {
           )}
         </h4>
         {project.companyName && <p className="text-[13px] text-apple-secondary">{project.companyName}</p>}
-        <p className="mt-1.5 text-[14px] text-apple-secondary leading-relaxed line-clamp-3">{project.desc}</p>
+        <p className="mt-1.5 text-[14px] text-apple-secondary leading-relaxed">{project.desc}</p>
         <ul className="mt-auto pt-4 flex flex-wrap gap-1.5">
           {project.tech.slice(0, 4).map((t) => (
             <li key={t} className="px-2 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.05] text-[12px] font-medium text-apple-secondary">

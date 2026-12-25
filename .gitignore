@@ -4,9 +4,6 @@ dist/
 .vercel/
 .netlify/
 
-# Generated types
-.astro/
-
 # Dependencies
 node_modules
 .pnp

@@ -14,7 +14,7 @@ Demonstrate world-class iOS engineering expertise, track record at tier-1 tech c
 1. **Current Role:** Software Engineer - iOS at Grab (Driver app, high performance, real-time in-transit lifecycle).
 2. **Past Experience:** 
    - ByteDance (Tokopedia): TikTok Seller Center binding, Server-Driven UI, Modular Arch.
-   - Grab (OVO): High-security payment features, biometric auth.
+   - Grab (OVO): Payment features, technical documentation, feature flags.
    - PT. Bank MNC International & Kalbe: Early banking and e-health mobile foundations.
 3. **Featured Projects:** Grab Driver iOS, Tokopedia & TikTok Seller, WikiBus Singapore, OVO Digital Wallet, Zest for macOS, EduAI Tutor.
 4. **Core Technical Competencies:** Swift Concurrency, SwiftUI, UIKit (programmatic), Reactive streams (Combine/RxSwift), Modular SPM, Performance Profiling, and modern Agentic Harnesses.
@@ -38,7 +38,7 @@ An iOS engineer's portfolio that feels like a first-party Apple experience: quie
 ### Phase 2: Split Transition (Active)
 - **Status:** Interactive Track Segmented Filter (All Work • Company Systems • Indie Studio & Tools).
 - **Architecture:** 
-  1. **Enterprise Track Record / Production Systems (3):** Grab Driver iOS, Tokopedia & TikTok Seller, OVO Digital Wallet — focusing on scale (millions of users), high-throughput payments, socket resilience, and team leadership.
+  1. **Enterprise Track Record / Production Systems (3):** Grab Driver iOS, Tokopedia & TikTok Seller, OVO Digital Wallet — focusing on scale (millions of users), payments, and socket resilience.
   2. **Indie Studio & Tools (8):** Dyland, Zest for macOS, iOS Agent Skills, WikiBus Singapore and Watchout as cards; Friday, EduAI Tutor and Baik Digital as rows — focusing on autonomous 0-to-1 craft, Swift 6 Concurrency, developer tooling, and agentic harnesses.
 - **Route Convention:** Dedicated showcase slugs ([`/zest`](/zest), [`/ios-agent-skills`](/ios-agent-skills)) featuring interactive live browser simulators and technical specs.
 - **Showcase Page Specification:** Follow the proven blueprint established in `src/components/zest/`:

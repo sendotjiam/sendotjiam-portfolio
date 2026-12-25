@@ -5,14 +5,14 @@ import './globals.css';
 const GA4_MEASUREMENT_ID = 'G-72G97X9CYK';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sendotjiam.me'),
+  metadataBase: new URL('https://sendotjiam.vercel.app'),
   title: 'Sendo Tjiamis: iOS & AI Application Engineer',
   description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab. Ex-ByteDance (TikTok) & Tokopedia.',
   keywords: ['iOS Engineer', 'AI Application Engineer', 'Applied AI', 'Agentic Workflows', 'Swift', 'SwiftUI', 'UIKit', 'Mobile Developer', 'Grab', 'ByteDance', 'TikTok', 'Tokopedia', 'Sendo Tjiamis'],
   openGraph: {
     title: 'Sendo Tjiamis: iOS & AI Application Engineer',
     description: 'iOS & AI Application Engineer building high-performance mobile architectures and applied AI developer systems used by millions. Crafting scalable client apps at Grab.',
-    url: 'https://sendotjiam.me',
+    url: 'https://sendotjiam.vercel.app',
     siteName: 'Sendo Tjiamis Portfolio',
     type: 'website',
   },

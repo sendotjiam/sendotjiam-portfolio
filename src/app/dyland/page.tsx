@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: 'https://sendotjiam.me/dyland',
+    url: 'https://sendotjiam.vercel.app/dyland',
     siteName: 'Sendo Tjiamis Portfolio',
     type: 'website',
   },
