@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'iOS Agent Skills: Production-Grade Agentic Audits for Apple Engineering',
     description:
       'Curated suite of 10 specialized agent skills and zero-dependency auditor CLI for iOS, iPadOS, macOS, and watchOS engineering across Google Antigravity, Anthropic Claude Code, and OpenAI Codex.',
-    url: 'https://sendotjiam.me/ios-agent-skills',
+    url: 'https://sendotjiam.vercel.app/ios-agent-skills',
     siteName: 'Sendo Tjiamis Portfolio',
     images: [
       {

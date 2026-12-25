@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Zest for macOS: 1-Tap Clipboard HUD',
     description:
       'A 1-tap clipboard HUD for macOS developers. Built with Swift 6, no telemetry, and number keys for pasting recent items.',
-    url: 'https://sendotjiam.me/zest',
+    url: 'https://sendotjiam.vercel.app/zest',
     siteName: 'Sendo Tjiamis Portfolio',
     images: [
       {
