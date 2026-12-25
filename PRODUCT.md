@@ -39,7 +39,7 @@ An iOS engineer's portfolio that feels like a first-party Apple experience: quie
 - **Status:** Interactive Track Segmented Filter (All Work • Company Systems • Indie Studio & Tools).
 - **Architecture:** 
   1. **Enterprise Track Record / Production Systems (3):** Grab Driver iOS, Tokopedia & TikTok Seller, OVO Digital Wallet — focusing on scale (millions of users), payments, and socket resilience.
-  2. **Indie Studio & Tools (8):** Dyland, Zest for macOS, iOS Agent Skills, WikiBus Singapore and Watchout as cards; Friday, EduAI Tutor and Baik Digital as rows — focusing on autonomous 0-to-1 craft, Swift 6 Concurrency, developer tooling, and agentic harnesses.
+  2. **Indie Studio & Tools (8):** Tiny Crew, Zest for macOS, iOS Agent Skills, WikiBus Singapore and Watchout as cards; Friday, EduAI Tutor and Baik Digital as rows — focusing on autonomous 0-to-1 craft, Swift 6 Concurrency, developer tooling, and agentic harnesses.
 - **Route Convention:** Dedicated showcase slugs ([`/zest`](/zest), [`/ios-agent-skills`](/ios-agent-skills)) featuring interactive live browser simulators and technical specs.
 - **Showcase Page Specification:** Follow the proven blueprint established in `src/components/zest/`:
   - **Hero:** Value proposition, one-line punchline, and platform badges.

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import Link from 'next/link';
+import { Crew, type Agent } from './Crew';
 import { Glyph, IslandCard, Runner, SESSIONS, STATES, type SessionState } from './Island';
-import s from './dyland.module.css';
+import s from './tiny-crew.module.css';
 
-const RELEASE_URL = 'https://github.com/sendotjiam/dyland/releases/latest';
-const REPO_URL = 'https://github.com/sendotjiam/dyland';
-const FIRST_LAUNCH = `xattr -dr com.apple.quarantine /Applications/Dyland.app
-open /Applications/Dyland.app`;
+const RELEASE_URL = 'https://github.com/sendotjiam/tiny-crew/releases/latest';
+const REPO_URL = 'https://github.com/sendotjiam/tiny-crew';
+const FIRST_LAUNCH = `xattr -dr com.apple.quarantine "/Applications/Tiny Crew.app"
+open "/Applications/Tiny Crew.app"`;
 
 const CPU_HISTORY = [0.31, 0.33, 0.3, 0.36, 0.41, 0.38, 0.35, 0.4, 0.52, 0.61, 0.58, 0.47, 0.43, 0.4, 0.38, 0.44, 0.46, 0.41, 0.39, 0.42];
 
@@ -19,6 +20,16 @@ const STATE_NOTES: Record<SessionState, [string, string]> = {
   idle: ['Idle.', 'It is ready for a prompt.'],
 };
 
+const CREW: [Agent, string, SessionState][] = [
+  ['claude', 'Claude Code', 'input'],
+  ['codex', 'Codex', 'working'],
+  ['gemini', 'Gemini CLI', 'live'],
+  ['opencode', 'opencode', 'idle'],
+  ['aider', 'aider', 'working'],
+  ['cursor', 'Cursor Agent', 'live'],
+  ['antigravity', 'Antigravity', 'idle'],
+];
+
 function toggleTheme() {
   const root = document.documentElement;
   const dark = !root.classList.contains('dark');
@@ -27,8 +38,8 @@ function toggleTheme() {
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 }
 
-/** The Dyland page. `children` are the static sections under the interactive ones. */
-export default function DylandShowcase({ children }: { children: ReactNode }) {
+/** The Tiny Crew page. `children` are the static sections under the interactive ones. */
+export default function TinyCrewShowcase({ children }: { children: ReactNode }) {
   // Island: open at the top of the page, a pill once you scroll. Hover, click and Escape work as in the app.
   const [atTop, setAtTop] = useState(true);
   const [dismissed, setDismissed] = useState(false);
@@ -139,7 +150,7 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
                 onClick={toggle}
                 aria-expanded={open}
                 aria-controls="island-card"
-                aria-label="Dyland, rebuilt for the web. Show or hide the session list."
+                aria-label="Tiny Crew, rebuilt for the web. Show or hide the session list."
               >
                 <Runner load={load} paused={paused} />
                 <span className={s.percent}>{percent}</span>
@@ -150,7 +161,7 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
                 <span className={s.summary}>{summary}</span>
               </button>
               <div ref={cardRef} id="island-card" className={s.card}>
-                <IslandCard sessions={sessions} cpuHistory={cpuHistory} />
+                <IslandCard sessions={sessions} cpuHistory={cpuHistory} paused={paused} />
               </div>
             </div>
           </div>
@@ -179,7 +190,7 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
 
       <main id="main-content">
         <section className={`${s.hero} ${s.wrap}`}>
-          <h1>Dyland puts coding agents in the notch.</h1>
+          <h1>Tiny Crew puts coding agents in the notch.</h1>
           <p className={s.lede}>
             See which sessions are working and which are waiting for you, without leaving the app you are in.
           </p>
@@ -227,7 +238,7 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
                 <output htmlFor="cpu">{percent}</output>
               </div>
               <button className={`${s.link} ${s.pause}`} type="button" onClick={() => setPaused(!paused)}>
-                {paused ? 'Resume the runner' : 'Pause the runner'}
+                {paused ? 'Resume the animations' : 'Pause the animations'}
               </button>
             </div>
             <fieldset>
@@ -257,6 +268,21 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
           </p>
         </section>
 
+        <section className={`${s.section} ${s.wrap}`} aria-labelledby="crew-heading">
+          <h2 id="crew-heading">Every agent has its own creature</h2>
+          <p className={s.crewNote}>
+            It types while the agent works, waves when it needs you, stands when the state is unknown and naps when idle.
+          </p>
+          <ul className={s.crewList}>
+            {CREW.map(([agent, name, state]) => (
+              <li key={agent}>
+                <Crew agent={agent} state={state} paused={paused} />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {children}
 
         <section className={s.wrap}>
@@ -265,17 +291,17 @@ export default function DylandShowcase({ children }: { children: ReactNode }) {
               <h2>Install</h2>
               <p>
                 The app is not notarised, so macOS blocks the first launch. The command in step 3 clears that block for
-                Dyland only.
+                Tiny Crew only.
               </p>
             </div>
             <ol className={s.steps}>
               <li>
                 <span>
-                  <a href={RELEASE_URL}>Download Dyland.app.zip</a> and unzip it.
+                  <a href={RELEASE_URL}>Download TinyCrew.app.zip</a> and unzip it.
                 </span>
               </li>
               <li>
-                <span>Move Dyland.app to Applications.</span>
+                <span>Move Tiny Crew.app to Applications.</span>
               </li>
               <li>
                 <div>

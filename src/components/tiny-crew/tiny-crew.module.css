@@ -69,13 +69,10 @@
 .rows::-webkit-scrollbar { display: none; }
 .page .rows:focus-visible { outline-color: var(--isl-1); outline-offset: -3px; }
 .row { display: flex; align-items: center; height: 42px; padding: 0 10px; }
-.monogram { width: 22px; height: 22px; margin-right: 10px; flex: none; display: grid; place-items: center; border-radius: 6px; background: var(--isl-badge); box-shadow: inset 0 0 0 0.5px var(--isl-stroke); font: 700 10px/1 theme('fontFamily.mono'); letter-spacing: -0.3px; }
-.CC { color: var(--isl-cc); }
-.CX { color: var(--isl-cx); }
-.GM { color: var(--isl-gm); }
-.AD { color: var(--isl-ad); }
+.crew { width: 26px; height: 26px; margin-right: 8px; flex: none; }
+.origin { font-size: 11px; color: var(--isl-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.who b { font-size: 13px; font-weight: 600; letter-spacing: -0.15px; }
+.who b { color: var(--isl-1); font-size: 13px; font-weight: 600; letter-spacing: -0.15px; }
 .who code { font: 400 11.5px/1.2 theme('fontFamily.mono'); color: var(--isl-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .status { display: grid; gap: 2px; justify-items: end; font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--isl-2); }
 .status > span { display: flex; align-items: center; gap: 5px; }
@@ -126,6 +123,11 @@
 .option input { width: 18px; height: 18px; flex: none; accent-color: var(--label); }
 .chip { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 6px; background: var(--isl); }
 
+.crewNote { max-width: 60ch; margin-top: 12px; color: var(--label-secondary); text-wrap: pretty; }
+.crewList { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px 8px; margin-top: 28px; padding: 32px 16px 24px; border-radius: 20px; background: var(--isl); color: var(--isl-2); font-size: 13px; text-align: center; }
+.crewList li { display: grid; justify-items: center; gap: 12px; }
+.crewList .crew { width: 78px; height: 78px; margin: 0; }
+
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 64px; border-top: 1px solid var(--separator); }
 .split > div > p { margin-top: 14px; color: var(--label-secondary); text-wrap: pretty; }
 .facts > li { padding-bottom: 28px; }
@@ -166,6 +168,7 @@
   .enlarged .percent { font-size: 28px; }
   .enlarged .glyph { width: 21px; height: 21px; }
   .enlargedCount { gap: 13px; font-size: 31px; }
+  .crewList { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
   .controls { gap: 36px; padding-top: 28px; }
   .table tbody th { width: 44%; padding-right: 16px; }
 }

@@ -7,8 +7,8 @@ export default function Footer() {
   const pathname = usePathname();
   const isZest = pathname?.startsWith('/zest');
   const isIosSkills = pathname?.startsWith('/ios-agent-skills');
-  const isDyland = pathname?.startsWith('/dyland');
-  const isSubpage = isZest || isIosSkills || isDyland;
+  const isTinyCrew = pathname?.startsWith('/tiny-crew');
+  const isSubpage = isZest || isIosSkills || isTinyCrew;
 
   return (
     <footer className="w-full border-t border-[var(--separator)] mt-16 py-10 transition-colors duration-200">
@@ -47,12 +47,12 @@ export default function Footer() {
             </Link>
           )}
 
-          {!isDyland && (
+          {!isTinyCrew && (
             <Link
-              href="/dyland"
+              href="/tiny-crew"
               className="min-h-[36px] py-1.5 px-1 text-apple-secondary hover:text-apple-label active:opacity-70 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint rounded-lg"
             >
-              Dyland
+              Tiny Crew
             </Link>
           )}
 

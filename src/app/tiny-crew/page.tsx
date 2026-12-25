@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import DylandShowcase from '@/components/dyland/DylandShowcase';
+import TinyCrewShowcase from '@/components/tiny-crew/TinyCrewShowcase';
 import Footer from '@/components/Footer';
-import s from '@/components/dyland/dyland.module.css';
+import s from '@/components/tiny-crew/tiny-crew.module.css';
 
-const title = 'Dyland: your coding agents in the MacBook notch';
+const title = 'Tiny Crew: your coding agents in the MacBook notch';
 const description =
   'A macOS app that shows every AI coding agent running on your Mac around the notch, with CPU and GPU load beside them.';
 
@@ -13,17 +13,17 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: 'https://sendotjiam.vercel.app/dyland',
+    url: 'https://sendotjiam.vercel.app/tiny-crew',
     siteName: 'Sendo Tjiamis Portfolio',
     type: 'website',
   },
   twitter: { card: 'summary_large_image', title, description },
 };
 
-export default function DylandPage() {
+export default function TinyCrewPage() {
   return (
     <div>
-      <DylandShowcase>
+      <TinyCrewShowcase>
         <section className={s.wrap}>
           <div className={`${s.split} ${s.section}`}>
             <div>
@@ -37,7 +37,7 @@ export default function DylandPage() {
               <li>
                 <h3>The runner is six images</h3>
                 <p>
-                  Each pose is drawn once and Core Animation plays them. Dyland only sets the playback speed when a new
+                  Each pose is drawn once and Core Animation plays them. Tiny Crew only sets the playback speed when a new
                   CPU reading arrives.
                 </p>
               </li>
@@ -63,13 +63,13 @@ export default function DylandPage() {
           <div className={`${s.split} ${s.section}`}>
             <div>
               <h2>What it knows about each agent</h2>
-              <p>Dyland reads files and processes already on your Mac. It sends nothing anywhere and changes no agent settings.</p>
+              <p>Tiny Crew reads files and processes already on your Mac. It sends nothing anywhere and changes no agent settings.</p>
             </div>
             <table className={s.table}>
               <thead>
                 <tr>
                   <th scope="col">Agent</th>
-                  <th scope="col">What Dyland can tell</th>
+                  <th scope="col">What Tiny Crew can tell</th>
                 </tr>
               </thead>
               <tbody>
@@ -89,7 +89,7 @@ export default function DylandPage() {
             </table>
           </div>
         </section>
-      </DylandShowcase>
+      </TinyCrewShowcase>
       <Footer />
     </div>
   );
