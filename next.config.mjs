@@ -10,6 +10,10 @@ const nextConfig = {
       },
     ],
   },
+  // Tiny Crew was called Dyland until December 2026.
+  async redirects() {
+    return [{ source: '/dyland', destination: '/tiny-crew', permanent: true }];
+  },
   async rewrites() {
     return [
       {

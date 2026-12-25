@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import s from './dyland.module.css';
+import { Crew, type Agent } from './Crew';
+import s from './tiny-crew.module.css';
 
-/* The pieces of Dyland's island, rebuilt from its v0.1.0 Swift source:
-   Tokens.swift, StriderPoses.swift, RunnerCadence.swift and Demo.swift. */
+/* The pieces of Tiny Crew's island, rebuilt from its Swift source:
+   Tokens.swift, StriderPoses.swift, SystemLoad.swift and Demo.swift. Crew.tsx has the creatures. */
 
 export const STATES = ['input', 'working', 'live', 'idle'] as const;
 export type SessionState = (typeof STATES)[number];
@@ -17,7 +18,9 @@ const STATE_WORDS: Record<SessionState, string> = {
 };
 
 interface Session {
-  monogram: 'CC' | 'CX' | 'AD' | 'GM';
+  crew: Agent;
+  /** As the row shows it, beside the repository. */
+  name: string;
   agent: string;
   state: SessionState;
   repo: string;
@@ -25,14 +28,13 @@ interface Session {
   elapsed: string;
 }
 
-/** Made-up sessions, the same ones `Dyland --demo` shows. */
+/** Made-up sessions, the same ones `TinyCrew --demo` shows. */
 export const SESSIONS: Session[] = [
-  { monogram: 'CC', agent: 'Claude Code', state: 'input', repo: 'atlas-api', branch: 'fix/token-refresh', elapsed: '12m' },
-  { monogram: 'CX', agent: 'Codex', state: 'working', repo: 'atlas-api', branch: 'main', elapsed: '8m' },
-  { monogram: 'CC', agent: 'Claude Code', state: 'working', repo: 'atlas-web', branch: 'feat/checkout', elapsed: '47m' },
-  { monogram: 'AD', agent: 'aider', state: 'live', repo: 'dotfiles', branch: 'main', elapsed: '3m' },
-  { monogram: 'GM', agent: 'Gemini CLI', state: 'live', repo: 'notebooks', branch: 'main', elapsed: '1h 35m' },
-  { monogram: 'CC', agent: 'Claude Code', state: 'idle', repo: 'atlas-ios', branch: 'release/2.4', elapsed: '2h 10m' },
+  { crew: 'claude', name: 'Claude', agent: 'Claude Code', state: 'input', repo: 'atlas-api', branch: 'fix/token-refresh', elapsed: '12m' },
+  { crew: 'codex', name: 'Codex', agent: 'Codex', state: 'working', repo: 'atlas-web', branch: 'feat/checkout', elapsed: '47m' },
+  { crew: 'aider', name: 'aider', agent: 'aider', state: 'live', repo: 'dotfiles', branch: 'main', elapsed: '3m' },
+  { crew: 'gemini', name: 'Gemini', agent: 'Gemini CLI', state: 'live', repo: 'notebooks', branch: 'main', elapsed: '1h 35m' },
+  { crew: 'claude', name: 'Claude', agent: 'Claude Code', state: 'idle', repo: 'atlas-ios', branch: 'release/2.4', elapsed: '2h 10m' },
 ];
 
 const GPU_HISTORY = [0.1, 0.14, 0.12, 0.2, 0.16, 0.24, 0.15, 0.13, 0.22, 0.18, 0.12, 0.15, 0.21, 0.17, 0.13, 0.19, 0.14, 0.12, 0.16, 0.13];
@@ -115,18 +117,19 @@ function Sparkline({ history, hot = false }: { history: number[]; hot?: boolean 
 }
 
 /** The open card below the notch: one row per session, then CPU and GPU. */
-export function IslandCard({ sessions, cpuHistory }: { sessions: Session[]; cpuHistory: number[] }) {
+export function IslandCard({ sessions, cpuHistory, paused }: { sessions: Session[]; cpuHistory: number[]; paused: boolean }) {
   const cpu = cpuHistory[cpuHistory.length - 1];
   return (
     <>
       <ul className={s.rows} tabIndex={0} aria-label="Made-up agent sessions">
         {sessions.map((session) => (
           <li key={session.repo + session.branch} className={s.row}>
-            <span className={`${s.monogram} ${s[session.monogram]}`} role="img" aria-label={session.agent}>
-              {session.monogram}
-            </span>
+            <Crew agent={session.crew} state={session.state} paused={paused} label={session.agent} />
             <span className={s.who}>
-              <b>{session.repo}</b>
+              <span className={s.origin}>
+                <b>{session.repo}</b>
+                <span aria-hidden="true"> · {session.name}</span>
+              </span>
               <code>{session.branch}</code>
             </span>
             <span className={s.status}>
