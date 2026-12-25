@@ -313,118 +313,14 @@ export default function Projects() {
               scrollbarWidth: 'none',
             }}
           >
-            {filteredProjects.map((proj) => {
-              const targetUrl = proj.detailUrl || proj.link || '#';
-              const isInternal = Boolean(proj.detailUrl);
-              return (
-                <Link
-                  key={proj.id}
-                  href={targetUrl}
-                  target={isInternal ? undefined : '_blank'}
-                  rel={isInternal ? undefined : 'noopener noreferrer'}
-                  onClick={handleLinkClick}
-                  className="apple-card group snap-start shrink-0 w-[290px] sm:w-[340px] md:w-[380px] p-5 sm:p-6 rounded-2xl flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  <div>
-                    {/* Top Bar: Icon + Badge */}
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded-[22%] overflow-hidden bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 shrink-0 shadow-apple-sm relative transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
-                        {proj.logo ? (
-                          <Image
-                            src={proj.logo}
-                            alt={`${proj.title} icon`}
-                            width={56}
-                            height={56}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-apple-tint font-bold text-lg">
-                            {proj.title.charAt(0)}
-                          </div>
-                        )}
-                      </div>
-
-                      {proj.detailUrl ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-apple-tint/10 text-apple-tint border border-apple-tint/25">
-                          <span className="w-1.5 h-1.5 rounded-full bg-apple-tint" aria-hidden="true" />
-                          <span>Interactive Showcase</span>
-                        </span>
-                      ) : proj.badge ? (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--shuiro-soft)] text-[var(--shuiro)] border border-[var(--shuiro-border)]">
-                          {proj.badge}
-                        </span>
-                      ) : null}
-                    </div>
-
-                    {/* Track Indicator Chip */}
-                    <div className="flex items-center gap-2 mb-2">
-                      {proj.track === 'company' ? (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-apple-secondary bg-black/[0.04] dark:bg-white/[0.06] px-2 py-0.5 rounded-md">
-                          <svg aria-hidden="true" className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <rect x="4" y="2" width="16" height="20" rx="2" />
-                            <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
-                          </svg>
-                          <span>{proj.companyName || 'Enterprise'}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-apple-tint bg-apple-tint/10 px-2 py-0.5 rounded-md">
-                          <svg aria-hidden="true" className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                          </svg>
-                          <span>Indie Tool & OSS</span>
-                        </span>
-                      )}
-                      {proj.category && (
-                        <span className="text-[11px] text-apple-tertiary">
-                          • {proj.category}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Title & External Link Indicator */}
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <h4 className="text-[17px] font-bold text-apple-label group-hover:text-apple-tint transition-colors">
-                        {proj.title}
-                      </h4>
-                      <svg
-                        aria-hidden="true"
-                        className="w-3.5 h-3.5 text-apple-tertiary group-hover:text-apple-tint transition-colors shrink-0"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
-                      </svg>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-[13px] sm:text-[14px] text-apple-secondary leading-relaxed line-clamp-3">
-                      {proj.desc}
-                    </p>
-                  </div>
-
-                  {/* Bottom Tech Stack Tags */}
-                  <div className="pt-4 mt-4 flex flex-wrap gap-1.5 border-t border-[var(--separator)]">
-                    {proj.tech.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.05] text-[11px] font-medium text-apple-secondary"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                    {proj.tech.length > 4 && (
-                      <span className="px-1.5 py-0.5 rounded-md text-[11px] text-apple-tertiary font-medium">
-                        +{proj.tech.length - 4}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+            {filteredProjects.map((proj) => (
+              <ProjectCard
+                key={proj.id}
+                project={proj}
+                onClick={handleLinkClick}
+                className="snap-start shrink-0 w-[290px] sm:w-[340px] md:w-[380px]"
+              />
+            ))}
           </div>
 
           {/* Apple-Style Pagination Indicators */}
@@ -450,112 +346,9 @@ export default function Projects() {
       ) : (
         /* 2-Column Responsive Grid View */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
-          {filteredProjects.map((proj) => {
-            const targetUrl = proj.detailUrl || proj.link || '#';
-            const isInternal = Boolean(proj.detailUrl);
-            return (
-              <Link
-                key={proj.id}
-                href={targetUrl}
-                target={isInternal ? undefined : '_blank'}
-                rel={isInternal ? undefined : 'noopener noreferrer'}
-                className="apple-card group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="flex flex-col gap-3.5">
-                  {/* Top: Icon & Badge */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded-[22%] overflow-hidden bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 shrink-0 shadow-apple-sm relative transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
-                      {proj.logo ? (
-                        <Image
-                          src={proj.logo}
-                          alt={`${proj.title} icon`}
-                          width={48}
-                          height={48}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-apple-tint font-bold text-base">
-                          {proj.title.charAt(0)}
-                        </div>
-                      )}
-                    </div>
-
-                    {proj.detailUrl ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-apple-tint/10 text-apple-tint border border-apple-tint/25">
-                        <span className="w-1.5 h-1.5 rounded-full bg-apple-tint" aria-hidden="true" />
-                        <span>Interactive Showcase</span>
-                      </span>
-                    ) : proj.badge ? (
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--shuiro-soft)] text-[var(--shuiro)] border border-[var(--shuiro-border)]">
-                        {proj.badge}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  {/* Track Indicator Chip */}
-                  <div className="flex items-center gap-2">
-                    {proj.track === 'company' ? (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-apple-secondary bg-black/[0.04] dark:bg-white/[0.06] px-2 py-0.5 rounded-md">
-                        <svg aria-hidden="true" className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <rect x="4" y="2" width="16" height="20" rx="2" />
-                          <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
-                        </svg>
-                        <span>{proj.companyName || 'Enterprise'}</span>
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-apple-tint bg-apple-tint/10 px-2 py-0.5 rounded-md">
-                        <svg aria-hidden="true" className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                        </svg>
-                        <span>Indie Tool & OSS</span>
-                      </span>
-                    )}
-                    {proj.category && (
-                      <span className="text-[11px] text-apple-tertiary">
-                        • {proj.category}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Title & Description */}
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-1.5">
-                      <h4 className="text-[17px] font-bold text-apple-label group-hover:text-apple-tint transition-colors">
-                        {proj.title}
-                      </h4>
-                      <svg
-                        aria-hidden="true"
-                        className="w-4 h-4 text-apple-tertiary group-hover:text-apple-tint transition-colors shrink-0"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
-                      </svg>
-                    </div>
-                    <p className="text-[14px] text-apple-secondary leading-relaxed">
-                      {proj.desc}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tech Tags */}
-                <div className="pt-4 mt-4 flex flex-wrap gap-1.5 border-t border-[var(--separator)]">
-                  {proj.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.05] text-[12px] font-medium text-apple-secondary"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            );
-          })}
+          {filteredProjects.map((proj) => (
+            <ProjectCard key={proj.id} project={proj} />
+          ))}
         </div>
       )}
 
@@ -602,5 +395,70 @@ export default function Projects() {
         </div>
       )}
     </section>
+  );
+}
+
+interface ProjectCardProps {
+  project: ProjectItem;
+  className?: string;
+  onClick?: (e: React.MouseEvent) => void;
+}
+
+function ProjectCard({ project, className = '', onClick }: ProjectCardProps) {
+  const isInternal = Boolean(project.detailUrl);
+  return (
+    <Link
+      href={project.detailUrl || project.link || '#'}
+      target={isInternal ? undefined : '_blank'}
+      rel={isInternal ? undefined : 'noopener noreferrer'}
+      onClick={onClick}
+      draggable={false}
+      className={`apple-card group flex flex-col rounded-2xl overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-tint transition-transform duration-200 hover:-translate-y-0.5 ${className}`}
+    >
+      <div className="aspect-[2/1] shrink-0 flex items-center justify-center overflow-hidden bg-apple-grouped border-b border-[var(--separator)]">
+        {project.image ? (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            width={760}
+            height={380}
+            draggable={false}
+            className="w-full h-full object-cover"
+          />
+        ) : project.logo ? (
+          <Image
+            src={project.logo}
+            alt=""
+            width={72}
+            height={72}
+            draggable={false}
+            className="w-[72px] h-[72px] rounded-[22%] object-cover"
+          />
+        ) : null}
+      </div>
+
+      <div className="flex flex-col flex-1 px-5 pt-5 pb-5 sm:px-6">
+        <h4 className="flex items-center gap-1.5 text-[17px] font-bold text-apple-label group-hover:text-apple-tint transition-colors">
+          {project.title}
+          {!isInternal && (
+            <>
+              <svg aria-hidden="true" className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+              <span className="sr-only">(opens in a new tab)</span>
+            </>
+          )}
+        </h4>
+        {project.companyName && <p className="text-[13px] text-apple-secondary">{project.companyName}</p>}
+        <p className="mt-1.5 text-[14px] text-apple-secondary leading-relaxed">{project.desc}</p>
+        <ul className="mt-auto pt-4 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, 4).map((t) => (
+            <li key={t} className="px-2 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.05] text-[12px] font-medium text-apple-secondary">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Link>
   );
 }
