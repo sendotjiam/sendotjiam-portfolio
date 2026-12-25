@@ -105,6 +105,33 @@
   --terminal-card: #1e1e24;
 }
 
+/* Dyland's island: Tokens.swift, v0.1.0. Black in both themes, like the notch it wraps.
+   Tertiary text is 60% white instead of the app's 46%, for contrast on the web. */
+:root {
+  --isl: #000000;
+  --isl-1: #ffffff;
+  --isl-2: rgba(255, 255, 255, 0.64);
+  --isl-3: rgba(255, 255, 255, 0.6);
+  --isl-rim: rgba(255, 255, 255, 0.12);
+  --isl-divider: rgba(255, 255, 255, 0.08);
+  --isl-badge: rgba(255, 255, 255, 0.09);
+  --isl-stroke: rgba(255, 255, 255, 0.15);
+  --isl-line: rgba(255, 255, 255, 0.78);
+  --isl-shadow: rgba(0, 0, 0, 0.26);
+  --isl-input: #ffb340;
+  --isl-working: #32d74b;
+  --isl-live: #d1d1d6;
+  --isl-idle: #98989d;
+  --isl-cc: #f2c9a0;
+  --isl-cx: #a8e6cf;
+  --isl-gm: #b4c5ff;
+  --isl-ad: #c5e1a5;
+}
+
+html.dark {
+  --isl-shadow: rgba(0, 0, 0, 0.6);
+}
+
 /* Macropad switch profiles: the page's single accent follows the selected switch.
    Linear Thock is the default vermilion above; these two override it. */
 html[data-switch-theme="tactile"] {

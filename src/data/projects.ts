@@ -14,6 +14,8 @@ export interface ProjectItem {
   /** App Store screenshot shown in the home page work stage (9:16). */
   screenshot?: string;
   stars?: string;
+  /** 2:1 picture at the top of the card. Without one, the card shows the logo there. */
+  image?: { src: string; alt: string };
   /** Shown as a row in "More personal projects" instead of a card. */
   compact?: boolean;
   /** Short plain label for a compact row. */
@@ -64,6 +66,37 @@ export const projects: ProjectItem[] = [
     screenshot: '/assets/work/ovo.jpg',
   },
   {
+    id: 'dyland',
+    title: 'Dyland',
+    category: 'Developer Utility',
+    track: 'personal',
+    desc: 'Shows the AI coding agents running on your Mac around the notch, with CPU and GPU load beside them.',
+    tech: ['Swift 6', 'SwiftUI', 'AppKit', 'Core Animation'],
+    image: {
+      src: '/assets/work/dyland.png',
+      alt: 'Dyland open under the notch, listing agent sessions with their state',
+    },
+    link: 'https://github.com/sendotjiam/dyland',
+    detailUrl: '/dyland',
+  },
+  {
+    id: 'zest',
+    title: 'Zest for macOS',
+    category: 'Developer Utility',
+    track: 'personal',
+    badge: 'Open Source',
+    badgeType: 'highlight',
+    desc: 'Sub-millisecond, 1-tap clipboard HUD for macOS developers. Built with Swift 6, zero telemetry, and instant numeric keyboard shortcuts.',
+    tech: ['Swift 6', 'macOS', 'SwiftUI', 'AppKit', 'SPM'],
+    logo: '/assets/project-logo/zest-logo.png',
+    image: {
+      src: '/assets/work/zest.jpg',
+      alt: 'Zest showing three copied items next to a note, ready to paste with keys 1 to 3',
+    },
+    link: 'https://github.com/sendotjiam/zest',
+    detailUrl: '/zest',
+  },
+  {
     id: 'ios-agent-skills',
     title: 'iOS Agent Skills',
     category: 'Applied AI & Tooling',
@@ -76,19 +109,6 @@ export const projects: ProjectItem[] = [
     link: 'https://github.com/sendotjiam/ios-agent-skills',
     detailUrl: '/ios-agent-skills',
     stars: '10 Audits',
-  },
-  {
-    id: 'zest',
-    title: 'Zest for macOS',
-    category: 'Developer Utility',
-    track: 'personal',
-    badge: 'Open Source',
-    badgeType: 'highlight',
-    desc: 'Sub-millisecond, 1-tap clipboard HUD for macOS developers. Built with Swift 6, zero telemetry, and instant numeric keyboard shortcuts.',
-    tech: ['Swift 6', 'macOS', 'SwiftUI', 'AppKit', 'SPM'],
-    logo: '/assets/project-logo/zest-logo.png',
-    link: 'https://github.com/sendotjiam/zest',
-    detailUrl: '/zest',
   },
   {
     id: 'wikibus',
@@ -107,11 +127,13 @@ export const projects: ProjectItem[] = [
     title: 'Watchout',
     category: 'Developer Utility',
     track: 'personal',
-    compact: true,
     desc: 'Local dashboard that reads the logs of Claude Code, Codex and Antigravity, and shows token use, context size and tool calls.',
     tech: ['Python', 'JavaScript'],
+    image: {
+      src: '/assets/work/watchout.png',
+      alt: 'Watchout chart of weekly output and cache-read tokens',
+    },
     link: 'https://github.com/sendotjiam/watchout',
-    status: 'Open source on GitHub',
   },
   {
     id: 'friday',
