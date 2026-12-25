@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Crew, type Agent } from './Crew';
 import { Glyph, IslandCard, Runner, SESSIONS, STATES, type SessionState } from './Island';
@@ -190,6 +191,7 @@ export default function TinyCrewShowcase({ children }: { children: ReactNode }) 
 
       <main id="main-content">
         <section className={`${s.hero} ${s.wrap}`}>
+          <Image className={s.icon} src="/assets/project-logo/tiny-crew-logo.png" alt="" width={88} height={88} priority />
           <h1>Tiny Crew puts coding agents in the notch.</h1>
           <p className={s.lede}>
             See which sessions are working and which are waiting for you, without leaving the app you are in.
@@ -202,7 +204,7 @@ export default function TinyCrewShowcase({ children }: { children: ReactNode }) 
               Source on GitHub
             </a>
           </div>
-          <p className={s.note}>For Apple silicon MacBooks with a notch, on macOS 14 or later.</p>
+          <p className={s.note}>For Apple silicon MacBooks with a notch, on macOS 14 or later. The touch-screen MacBook Pro is not supported yet.</p>
         </section>
 
         <section className={`${s.closed} ${s.section} ${s.wrap}`} aria-labelledby="closed-heading">

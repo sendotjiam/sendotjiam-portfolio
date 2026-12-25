@@ -72,6 +72,7 @@ export const projects: ProjectItem[] = [
     track: 'personal',
     desc: 'Shows the AI coding agents running on your Mac around the notch, each as a small creature that types, waves or naps.',
     tech: ['Swift 6', 'SwiftUI', 'AppKit', 'Core Animation'],
+    logo: '/assets/project-logo/tiny-crew-logo.png',
     image: {
       src: '/assets/work/tiny-crew.png',
       alt: 'Tiny Crew open under the notch, listing agent sessions with their state',

@@ -39,37 +39,18 @@ export const SESSIONS: Session[] = [
 
 const GPU_HISTORY = [0.1, 0.14, 0.12, 0.2, 0.16, 0.24, 0.15, 0.13, 0.22, 0.18, 0.12, 0.15, 0.21, 0.17, 0.13, 0.19, 0.14, 0.12, 0.16, 0.13];
 
-type Point = [number, number];
-
-/** One of the runner's six poses. The app's y axis points up, so y is flipped for SVG. */
+/** One of the runner's six poses, from StriderPoses.swift. The y axis points up, as in the app. */
 function pose(frame: number) {
-  const phase = ((frame % 6) / 6) * 2 * Math.PI;
-  const swing = 0.75 * Math.sin(phase);
-  const bob = 0.4 * Math.cos(2 * phase);
-  const hip: Point = [8.6, 6.3 + bob];
-  const shoulder: Point = [9, 9.8 + bob];
-
-  const limb = (from: Point, angle: number, length: number): Point => [
-    from[0] + length * Math.sin(angle),
-    from[1] - length * Math.cos(angle),
-  ];
-  const leg = (angle: number, legPhase: number) => {
-    const knee = limb(hip, angle, 2.6);
-    const foot = limb(knee, angle - (0.15 + 0.9 * Math.max(0, Math.cos(legPhase))), 2.6);
-    return { knee, foot };
-  };
-  const line = (points: Point[]) =>
-    'M' + points.map(([x, y]) => `${x.toFixed(2)} ${(14 - y).toFixed(2)}`).join('L');
-
-  const front = leg(swing, phase);
-  const back = leg(-swing, phase + Math.PI);
-  return {
-    headY: (14 - 12 - bob).toFixed(2),
-    path:
-      line([shoulder, hip]) +
-      line([limb(shoulder, -swing * 0.9, 3), shoulder, limb(shoulder, swing * 0.9, 3)]) +
-      line([back.foot, back.knee, hip, front.knee, front.foot]),
-  };
+  const n = (v: number) => v.toFixed(2);
+  const phase = ((frame + 0.5) / 6) * 2 * Math.PI;
+  const bottom = 5 + 0.7 * Math.abs(Math.sin(phase));
+  const top = bottom + 7.5;
+  const legs = [phase, phase + Math.PI]
+    .map((a) => `M${n(9.9 + 0.9 * Math.sin(a))} ${n(bottom + 1)}L${n(9.9 + 4 * Math.sin(a))} ${n(1.5 + 2 * Math.max(0, Math.cos(a)))}`)
+    .join('');
+  const tails = [0.7, -1.3].map((rise) => `M6.5 ${n(top - 2)}L1.6 ${n(top - 2 + rise + 0.7 * Math.sin(2 * phase))}`).join('');
+  const arm = 13.9 - 0.8 * Math.sin(phase);
+  return { bottom, top, legs, tails, arm };
 }
 
 /** The runner. Speed and lean follow `load` (0 to 1) as they do in the app. */
@@ -83,12 +64,18 @@ export function Runner({ load, paused }: { load: number; paused: boolean }) {
     return () => clearInterval(timer);
   }, [load, paused]);
 
-  const { headY, path } = pose(frame);
+  const { bottom, top, legs, tails, arm } = pose(frame);
   return (
     <svg className={s.runner} viewBox="0 0 18 14" aria-hidden="true">
-      <g transform={`rotate(${(14 * load).toFixed(2)} 9 14)`}>
-        <circle cx="9.4" cy={headY} r="1.4" />
-        <path d={path} />
+      <g transform={`rotate(${(14 * load).toFixed(2)} 9 14) matrix(1 0 0 -1 0 14)`}>
+        <path className={s.legs} d={legs} />
+        <path className={s.tails} d={tails} />
+        <rect className={s.body} x="5.6" y={bottom} width="8.6" height="7.5" rx="3.75" />
+        <circle className={s.body} cx={arm} cy={bottom + 1.7} r="1.1" />
+        <rect className={s.cut} x="5.6" y={top - 2.5} width="8.6" height="0.8" />
+        {[10.7, 12.9].map((x) => (
+          <ellipse key={x} className={s.cut} cx={x} cy={top - 4.55} rx="0.75" ry="0.85" />
+        ))}
       </g>
     </svg>
   );
