@@ -24,7 +24,7 @@ const ARCH_STEPS = [
     actor: 'macOS Pasteboard Server',
     badge: 'changeCount tick',
     desc: 'Zest inspects NSPasteboard.changeCount on a lightweight timer every 400ms.',
-    detail: 'Comparing two 64-bit integers takes < 0.0001ms of CPU time. If changeCount is unchanged, the runloop immediately sleeps without drawing any battery power.',
+    detail: 'Each check only compares two integers. If changeCount is unchanged, Zest does nothing more until the next check.',
     icon: (
       <svg aria-hidden="true" className="w-7 h-7 text-apple-tint" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
